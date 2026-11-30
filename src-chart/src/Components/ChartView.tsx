@@ -312,6 +312,7 @@ interface ChartViewState {
     chartWidth: number | null;
     excluded: string[];
     timeFormat: string;
+    headerFormat: 'id' | 'name' | 'both';
     data: BarAndLineSeries[] | null;
     exporting: boolean;
     showExportDataDialog: boolean;
@@ -355,6 +356,7 @@ class ChartView extends React.Component<ChartViewProps, ChartViewState> {
             chartWidth: null,
             excluded: initialExcluded,
             timeFormat: window.localStorage.getItem('Chart.timeFormat') || 'locale',
+            headerFormat: ChartView.readHeaderFormat(),
             data: null,
             exporting: false,
             showExportDataDialog: false,
@@ -1346,11 +1348,39 @@ class ChartView extends React.Component<ChartViewProps, ChartViewState> {
         );
     }
 
+    static readHeaderFormat(): 'id' | 'name' | 'both' {
+        const format = window.localStorage.getItem('Chart.csvHeader');
+        return format === 'name' || format === 'both' ? format : 'id';
+    }
+
+    /**
+     * The column headers of the CSV export: the object ID, the name of the line, or both as `name|ID` (#1329)
+     *
+     * @param ids the exported object IDs
+     */
+    getCsvHeaders(ids: string[]): string[] {
+        const format = this.state.headerFormat;
+        const names = ids.map(id => {
+            if (format === 'id') {
+                return id;
+            }
+            // `;`, `"` and line breaks would break the CSV
+            const name = (this.props.config.l.find(line => line.id === id && line.name)?.name || '')
+                .replace(/[;"\r\n]+/g, ' ')
+                .trim();
+            if (!name) {
+                return id;
+            }
+            return format === 'both' ? `${name}|${id}` : name;
+        });
+        // a name used by several objects gets the ID to keep the columns unique
+        return names.map((name, i) => (names.indexOf(name) !== names.lastIndexOf(name) ? `${name}|${ids[i]}` : name));
+    }
+
     downloadCsv(data: { [objectId: string]: SeriesData[] }, xMin: number): void {
-        const header = ['time'];
+        const header = ['time', ...this.getCsvHeaders(Object.keys(data))];
         const table: number[][] = [];
         Object.keys(data).forEach((id, i) => {
-            header.push(id);
             data[id].forEach(value => {
                 // The first element is always timestamp
                 const line: number[] = [value.ts];
@@ -1646,6 +1676,24 @@ class ChartView extends React.Component<ChartViewProps, ChartViewState> {
                                 <MenuItem value="iso">ISO</MenuItem>
                                 <MenuItem value="locale">{I18n.t('Browser format')}</MenuItem>
                                 <MenuItem value="ts">{I18n.t('Time stamp in milliseconds')}</MenuItem>
+                            </Select>
+                        </FormControl>
+                        <FormControl
+                            fullWidth
+                            variant="standard"
+                        >
+                            <InputLabel>{I18n.t('Column header')}</InputLabel>
+                            <Select
+                                value={this.state.headerFormat}
+                                onChange={e => {
+                                    const headerFormat = e.target.value as 'id' | 'name' | 'both';
+                                    window.localStorage.setItem('Chart.csvHeader', headerFormat);
+                                    this.setState({ headerFormat });
+                                }}
+                            >
+                                <MenuItem value="id">{I18n.t('Object ID')}</MenuItem>
+                                <MenuItem value="name">{I18n.t('Line name')}</MenuItem>
+                                <MenuItem value="both">{I18n.t('Name and ID')}</MenuItem>
                             </Select>
                         </FormControl>
                         <FormControlLabel

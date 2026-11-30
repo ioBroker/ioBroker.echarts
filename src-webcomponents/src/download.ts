@@ -32,6 +32,70 @@ export function storeTimeFormat(format: TimeFormat): void {
     }
 }
 
+/** What is written as column header into the CSV file: the object ID, the name of the line, or both as `name|ID` */
+export type HeaderFormat = 'id' | 'name' | 'both';
+
+/** The chart page keeps the choice under this key */
+const HEADER_FORMAT_KEY = 'Chart.csvHeader';
+
+/** The column header of the last export, `id` if there was none or the storage cannot be read */
+export function readHeaderFormat(): HeaderFormat {
+    try {
+        const format = window.localStorage.getItem(HEADER_FORMAT_KEY);
+        if (format === 'id' || format === 'name' || format === 'both') {
+            return format;
+        }
+    } catch {
+        // private mode or blocked storage: the default
+    }
+    return 'id';
+}
+
+/**
+ * Remember the column header for the next export
+ *
+ * @param format the format
+ */
+export function storeHeaderFormat(format: HeaderFormat): void {
+    try {
+        window.localStorage.setItem(HEADER_FORMAT_KEY, format);
+    } catch {
+        // nothing to remember it in
+    }
+}
+
+/**
+ * The column headers by object ID, as the chart page builds them. A name used by several objects gets the ID to keep
+ * the columns unique
+ *
+ * @param ids the exported object IDs
+ * @param lines the lines of the chart
+ * @param format what is written
+ */
+export function csvHeaders(
+    ids: string[],
+    lines: { id: string; name?: string }[],
+    format: HeaderFormat,
+): Record<string, string> {
+    const names = ids.map(id => {
+        if (format === 'id') {
+            return id;
+        }
+        // `;`, `"` and line breaks would break the CSV
+        const name = (lines.find(line => line.id === id && line.name)?.name || '').replace(/[;"\r\n]+/g, ' ').trim();
+        if (!name) {
+            return id;
+        }
+        return format === 'both' ? `${name}|${id}` : name;
+    });
+    const headers: Record<string, string> = {};
+    ids.forEach((id, i) => {
+        const name = names[i];
+        headers[id] = names.indexOf(name) !== names.lastIndexOf(name) ? `${name}|${id}` : name;
+    });
+    return headers;
+}
+
 /**
  * The name of a saved file as the chart page builds it: `YYYY_MM_DD_HH_mm_<name>.<extension>`
  *
@@ -50,12 +114,17 @@ export function fileName(date: Date, name: string, extension: string): string {
  *
  * @param data the values by the ID of the line
  * @param timeFormat how the time is written
+ * @param headers the column header by the ID of the line, the ID if missing
  */
-export function toCsv(data: Record<string, SeriesData[]>, timeFormat: TimeFormat): string {
+export function toCsv(
+    data: Record<string, SeriesData[]>,
+    timeFormat: TimeFormat,
+    headers?: Record<string, string>,
+): string {
     const header = ['time'];
     const table: (number | ioBroker.StateValue | undefined)[][] = [];
     Object.keys(data).forEach((id, i) => {
-        header.push(id);
+        header.push(headers?.[id] || id);
         data[id].forEach(value => {
             // the first column is always the time stamp
             const row: (number | ioBroker.StateValue | undefined)[] = [value.ts];

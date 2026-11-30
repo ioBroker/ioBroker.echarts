@@ -220,6 +220,7 @@ You can debug view charts locally with:
 ## Changelog
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Live update does not start a new read while the previous one is still running (#1325)
+* (@GermanBluefox) Added option to use the line names as column headers in CSV export (#1329)
 
 ### 6.6.0 (2026-11-23)
 * (@GermanBluefox) The answer of `send` also carries `contentType` and, with `fileName`, `file` (the fields for pictures of the shared catalog of ioBroker.assistant); `data` stays a data URL

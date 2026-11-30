@@ -36,6 +36,10 @@
   "Select lines to show": "Selecione linhas para mostrar",
   "Time format": "Formato de hora",
   "Time stamp in milliseconds": "Carimbo de hora em milissegundos",
+  "Column header": "Cabeçalho da coluna",
+  "Object ID": "ID do objeto",
+  "Line name": "Nome da linha",
+  "Name and ID": "Nome e ID",
   "Unfortunately your browser does not support this feature": "Infelizmente, seu navegador não oferece suporte a esse recurso",
   "Unselect all": "Desmarque todos"
 }

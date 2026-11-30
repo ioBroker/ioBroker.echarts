@@ -36,6 +36,10 @@
   "Select lines to show": "Die anzuzeigenden Linien auswählen ",
   "Time format": "Zeitformat",
   "Time stamp in milliseconds": "Zeitstempel in Millisekunden",
+  "Column header": "Spaltenüberschrift",
+  "Object ID": "Objekt-ID",
+  "Line name": "Name der Linie",
+  "Name and ID": "Name und ID",
   "Unfortunately your browser does not support this feature": "Leider unterstützt Ihr Browser diese Funktion nicht",
   "Unselect all": "Alles unselektieren"
 }
