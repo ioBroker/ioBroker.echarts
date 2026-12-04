@@ -220,6 +220,7 @@ You can debug view charts locally with:
 ## Changelog
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Live update does not start a new read while the previous one is still running (#1325)
+* (@krobipd) A new actual value in the legend redraws only the legend instead of building the whole chart again, so charts with actual values in the legend need much less CPU
 
 ### 6.6.0 (2026-11-23)
 * (@GermanBluefox) The answer of `send` also carries `contentType` and, with `fileName`, `file` (the fields for pictures of the shared catalog of ioBroker.assistant); `data` stays a data URL
