@@ -332,6 +332,7 @@ class ChartView extends React.Component<ChartViewProps, ChartViewState> {
     private resetZoomAndTiltTimer: ReturnType<typeof setTimeout> | null = null;
     private timerResize: ReturnType<typeof setTimeout> | null = null;
     private updatePropertiesTimeout: ReturnType<typeof setTimeout> | null = null;
+    private updateLegendTimeout: ReturnType<typeof setTimeout> | null = null;
     private updateDataTimer: ReturnType<typeof setTimeout> | null = null;
     private debug = false;
     // If actually mouse pressed down
@@ -439,6 +440,11 @@ class ChartView extends React.Component<ChartViewProps, ChartViewState> {
             this.updatePropertiesTimeout = null;
         }
 
+        if (this.updateLegendTimeout) {
+            clearTimeout(this.updateLegendTimeout);
+            this.updateLegendTimeout = null;
+        }
+
         if (this.updateDataTimer) {
             clearTimeout(this.updateDataTimer);
             this.updateDataTimer = null;
@@ -500,17 +506,66 @@ class ChartView extends React.Component<ChartViewProps, ChartViewState> {
         }
     };
 
+    /**
+     * Do the series themselves draw the actual values - a gauge, a donut, a bar of the current value?
+     * Then a new value needs the whole option, otherwise only the legend shows it.
+     */
+    static seriesShowActualValues(config: ChartConfigMore): boolean {
+        return (
+            config?.chartMode === 'gauge' ||
+            config?.chartMode === 'donut' ||
+            config?.chartMode === 'barCurrent' ||
+            !!config?.l?.some((line: ChartLineConfigMore): boolean => line.aggregate === 'current')
+        );
+    }
+
+    /** Writes only the legend again: the actual values in it changed, nothing that the series draw */
+    updateLegend = (props: ChartViewProps): void => {
+        this.updateLegendTimeout = null;
+        if (this.option && this.echartsReact && typeof this.echartsReact.getEchartsInstance === 'function') {
+            this.option.legend = this.chartOption.getLegend(props.actualValues);
+            this.applySelected();
+            if (this.option.legend) {
+                this.echartsReact.getEchartsInstance().setOption({ legend: this.option.legend });
+            }
+        }
+    };
+
     UNSAFE_componentWillReceiveProps(props: ChartViewProps): void {
         // The colors of the texts, the axes and the series come from the theme while the option is built,
         // so a page that turns dark while the chart stands must build the option again
-        if (props.themeType !== this.props.themeType) {
+        const themeChanged = props.themeType !== this.props.themeType;
+        if (themeChanged) {
             this.chartOption = new ChartOption(moment, props.themeType, calcTextWidth, undefined, props.compact);
             this.chartOption.setHoverHelper(this.hoverHelper);
             this.option = null;
         }
-        if (props.data !== this.state.data) {
+
+        // The model hands over the actual values as the same array, with the new values written into it,
+        // so their change cannot be seen here - but everything the option is built of can. Only that needs
+        // the whole option again; a new actual value alone changes nothing but the legend.
+        const rebuild =
+            themeChanged ||
+            !this.option ||
+            props.data !== this.props.data ||
+            props.config !== this.props.config ||
+            props.compact !== this.props.compact ||
+            // A line chart gets a new empty array for the categories every time
+            (props.categories !== this.props.categories &&
+                !!(props.categories?.length || this.props.categories?.length)) ||
+            ChartView.seriesShowActualValues(props.config);
+
+        // A pending update builds the legend as well
+        if (rebuild || this.updatePropertiesTimeout) {
+            if (this.updateLegendTimeout) {
+                clearTimeout(this.updateLegendTimeout);
+                this.updateLegendTimeout = null;
+            }
             this.updatePropertiesTimeout && clearTimeout(this.updatePropertiesTimeout);
             this.updatePropertiesTimeout = setTimeout(this.updateProperties, 100, props);
+        } else if (props.config?.legActual && props.config.legend && props.config.legend !== 'dialog') {
+            this.updateLegendTimeout && clearTimeout(this.updateLegendTimeout);
+            this.updateLegendTimeout = setTimeout(this.updateLegend, 100, props);
         }
     }
 
