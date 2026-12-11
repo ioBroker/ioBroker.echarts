@@ -62,6 +62,10 @@ startup and degrades to SVG-only if that fails. Keep that graceful-degradation p
 `src/lib/socketSimulator.ts` fakes the browser `Connection` (getState/getHistoryEx/getObject/…)
 on top of adapter methods so the *same* `ChartModel` code runs on the server.
 
+`src/lib/stateUsages.ts` answers the message `getStateUsages` for admin: which presets read which
+states (lines, marking values, `ticks`). When a preset gets a new field with a state ID, add it there.
+Its links `#tab-echarts/<preset id>` are opened by the editor (`src-editor/src/presetLink.ts`).
+
 ### Two generated files — do not edit
 
 `src/lib/ChartModel.ts` and `src/lib/ChartOption.ts` are **copies** written by

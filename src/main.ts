@@ -38,6 +38,13 @@ import ChartOption from './lib/ChartOption';
 import { getSocket } from './lib/socketSimulator';
 import { COMMANDS, HELP } from './lib/help';
 import { pictureAnswer } from './lib/picture';
+import {
+    collectChartUsages,
+    filterStateUsages,
+    type PresetObject,
+    type StateUsage,
+    type StateUsagesAnswer,
+} from './lib/stateUsages';
 
 // let echartsInit:
 //     | ((canvas: HTMLElement | null, theme?: string | object | null, opts?: EChartsInitOpts) => EChartsType)
@@ -112,6 +119,14 @@ class EchartsAdapter extends Adapter {
     public __lastMessageText = '';
     private cachedSnapshots: Record<string, { ts: number; data: string | null; error: string | null }> = {};
     private socketSimulator: Connection | null = null;
+    /** The presets and folders of this instance, read once for getStateUsages and kept until an object changes */
+    private presetObjects: Promise<{ presets: PresetObject[]; folders: PresetObject[] }> | null = null;
+    /** The usages of all presets by language, built on the first request after the presets were read */
+    private stateUsages = new Map<string, StateUsage[]>();
+    /** Counts the changes of the objects of this instance, so a read that a change overtook is not kept */
+    private presetGeneration = 0;
+    /** The objects of this instance are subscribed: only then the presets may be kept */
+    private presetsWatched = false;
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -125,10 +140,77 @@ class EchartsAdapter extends Adapter {
                 if (obj.callback) {
                     this.sendTo(obj.from, obj.command, { help: HELP, commands: COMMANDS }, obj.callback);
                 }
+            } else if (obj?.command === 'getStateUsages') {
+                // admin asks where the charts use states (common.supportedMessages.stateUsages): without ids for
+                // all of them whenever its object browser opens, so the answer comes from a cache
+                if (obj.callback) {
+                    void this.getStateUsages(obj.message).then(answer =>
+                        this.sendTo(obj.from, obj.command, answer, obj.callback),
+                    );
+                }
             } else if (obj?.command === 'send') {
                 this.processMessage(obj);
             }
         });
+        this.on('objectChange', id => {
+            // a preset or a folder of this instance was created, changed, moved or deleted
+            if (id?.startsWith(`${this.namespace}.`)) {
+                this.presetGeneration++;
+                this.presetObjects = null;
+                this.stateUsages.clear();
+            }
+        });
+    }
+
+    /** Reads the presets (objects of type chart) and the folder objects of this instance */
+    async readPresetObjects(): Promise<{ presets: PresetObject[]; folders: PresetObject[] }> {
+        const [presets, folders] = await Promise.all([
+            this.getForeignObjectsAsync(`${this.namespace}.*`, 'chart'),
+            this.getForeignObjectsAsync(`${this.namespace}.*`, 'folder'),
+        ]);
+        return {
+            presets: Object.values(presets || {}),
+            folders: Object.values(folders || {}),
+        };
+    }
+
+    /**
+     * Where the presets of this instance use states: the answer to `getStateUsages` (`StateUsagesAnswer` of
+     * js-controller). The presets are read once and the list is built once per language; both are kept until an
+     * object of this instance changes.
+     *
+     * @param request `{ids?, lang?}`: only the usages of these IDs, the texts in this language
+     */
+    async getStateUsages(request: unknown): Promise<StateUsagesAnswer> {
+        const { ids, lang } = (request && typeof request === 'object' ? request : {}) as {
+            ids?: unknown;
+            lang?: unknown;
+        };
+        const language = (typeof lang === 'string' && lang ? lang : 'en') as ioBroker.Languages;
+        const wanted = Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string' && !!id) : [];
+
+        let usages = this.stateUsages.get(language);
+        if (!usages) {
+            const generation = this.presetGeneration;
+            const reading = this.presetObjects ?? this.readPresetObjects();
+            if (this.presetsWatched) {
+                this.presetObjects = reading;
+            }
+            try {
+                const { presets, folders } = await reading;
+                usages = collectChartUsages({ presets, folders, namespace: this.namespace, lang: language });
+            } catch (e) {
+                if (this.presetObjects === reading) {
+                    this.presetObjects = null;
+                }
+                return { version: 1, usages: [], error: `Cannot read the presets: ${e}` };
+            }
+            // a change of a preset while it was read: the next request reads again
+            if (this.presetsWatched && generation === this.presetGeneration) {
+                this.stateUsages.set(language, usages);
+            }
+        }
+        return { version: 1, usages: filterStateUsages(usages, wanted) };
     }
 
     // Todo: queue requests as  global.window is "global"
@@ -498,6 +580,14 @@ class EchartsAdapter extends Adapter {
     }
 
     async main(): Promise<void> {
+        // the presets and folders: getStateUsages keeps them until one of them changes
+        try {
+            await this.subscribeObjectsAsync('*');
+            this.presetsWatched = true;
+        } catch (e) {
+            this.log.warn(`Cannot subscribe the presets: ${e}`);
+        }
+
         // fix _design/chart
         let designObject: ioBroker.DesignObject | null | undefined = await this.getForeignObjectAsync('_design/chart');
         const _obj: any = JSON.parse(readFileSync(`${__dirname}/../io-package.json`).toString('utf8')).objects.find(

@@ -10,6 +10,7 @@ exports.HELP = exports.COMMANDS = void 0;
 exports.COMMANDS = [
     { command: 'help', write: false },
     { command: 'send', write: true },
+    { command: 'getStateUsages', write: false },
 ];
 exports.HELP = `ioBroker.echarts: charts (Apache ECharts) of the history of states, configured as presets in its admin tab and
 shown in vis, Aura, admin and other dashboards. A preset is an object of type "chart" below echarts.0 (e.g.
@@ -57,6 +58,9 @@ Commands (sendTo echarts.0):
     anyway.
   The same message twice within 0.3 s is answered only once. On a failure the answer is {error} with the reason
   as text (e.g. the module canvas is missing: try renderer svg).
+- getStateUsages {ids?, lang?}: which presets use which states (for admin): {version: 1, usages: [{id, access:
+  ["read"], where, objectId, link}]}. where = folders, chart, line (or marking value, X-axis ticks) in lang;
+  objectId = the preset; link = "#tab-echarts/<preset ID>". With ids only the usages of these IDs.
 
 To send a chart with a messenger: render it with renderer png, a background (e.g. "#ffffff") and fileName (e.g.
 "agent/chart.png"), then let the messenger send the file of the answer, e.g. sendTo telegram.0 send {text:

@@ -214,7 +214,8 @@
     "messagebox": true,
     "supportedMessages": {
       "help": true,
-      "custom": true
+      "custom": true,
+      "stateUsages": true
     },
     "eraseOnUpload": true,
     "nogit": true,

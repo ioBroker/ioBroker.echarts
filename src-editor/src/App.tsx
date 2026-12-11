@@ -36,6 +36,7 @@ import getUrlQuery from './utils/getUrlQuery';
 import { applyChartTypeToNewLine, getDefaultPreset, getDefaultLine } from './Components/DefaultPreset';
 import MenuList from './MenuList';
 import flotConverter from './utils/flotConverter';
+import { clearPresetLink, onPresetLink, readPresetLink } from './presetLink';
 import type { GenericAppProps, GenericAppSettings, GenericAppState } from '@iobroker/gui-components/build/types';
 import type {
     ChartAggregateType,
@@ -195,6 +196,12 @@ export default class App extends GenericApp<AppProps, AppState> {
 
     private menuToggleTimeout: ReturnType<typeof setTimeout> | null = null;
 
+    /** Stops listening for links to presets in the address of admin */
+    private stopPresetLink: (() => void) | null = null;
+
+    /** The preset of a link from admin at the start, until it is loaded and shown in the list */
+    private linkedPreset: string | null = null;
+
     constructor(props: AppProps) {
         const settings: GenericAppSettings = { socket: {} };
         const query = getUrlQuery();
@@ -238,10 +245,24 @@ export default class App extends GenericApp<AppProps, AppState> {
 
     componentWillUnmount(): void {
         window.removeEventListener('beforeunload', this.onBeforeUnload);
+        this.stopPresetLink?.();
+        this.stopPresetLink = null;
         super.componentWillUnmount();
     }
 
     componentDidUpdate(_prevProps: AppProps, prevState: AppState): void {
+        // The preset of a link from admin is loaded at the start: show it in the list
+        if (
+            this.linkedPreset &&
+            this.state.originalPresetData &&
+            this.state.originalPresetData !== prevState.originalPresetData
+        ) {
+            if (this.state.selectedId === this.linkedPreset) {
+                this.setState({ scrollToSelect: true }, () => this.setState({ scrollToSelect: false }));
+            }
+            this.linkedPreset = null;
+        }
+
         // Let admin know about unsaved changes, so it can ask before switching to another menu entry
         if (prevState.selectedPresetChanged !== this.state.selectedPresetChanged && window.parent !== window) {
             window.parent.postMessage(
@@ -367,7 +388,17 @@ export default class App extends GenericApp<AppProps, AppState> {
             this.config = null;
         }
 
+        // A link from admin, e.g. from the tab "Usage" of an object, wins over the last selection
+        const linkedPreset = readPresetLink();
+        if (linkedPreset) {
+            clearPresetLink();
+            newState.selectedId = linkedPreset;
+            this.linkedPreset = linkedPreset;
+        }
+
         this.setState(newState as AppState, async (): Promise<void> => {
+            // A link that admin gets while the editor is shown
+            this.stopPresetLink ||= onPresetLink(presetId => this.openPresetLink(presetId));
             flotConverter(this.socket, this.instance);
             try {
                 // get only history adapters
@@ -378,6 +409,23 @@ export default class App extends GenericApp<AppProps, AppState> {
                 this.onError(e, 'Cannot read system config');
             }
         });
+    }
+
+    /**
+     * Opens the preset of a link from admin (e.g. from the tab "Usage" of an object) while the editor is shown and
+     * removes the link from the address of admin
+     *
+     * @param presetId ID of the linked preset
+     */
+    openPresetLink(presetId: string): void {
+        clearPresetLink();
+        const showInList = (): void =>
+            this.setState({ scrollToSelect: true }, () => this.setState({ scrollToSelect: false }));
+        if (presetId === this.state.selectedId) {
+            showInList();
+        } else {
+            this.confirmAndLoad(presetId, loaded => loaded !== false && showInList());
+        }
     }
 
     async getNewPresetName(parentId: string, prefix?: string, index?: string): Promise<string> {
