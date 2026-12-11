@@ -218,6 +218,9 @@ You can debug view charts locally with:
   -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Sentry no longer sends a session on every page load (only errors are reported)
+
 ### 6.6.2 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 6.6.1, which was not published
 
