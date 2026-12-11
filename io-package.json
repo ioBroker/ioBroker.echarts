@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "echarts",
-    "version": "6.6.3",
+    "version": "6.6.4",
     "news": {
+      "6.6.4": {
+        "en": "Contains the changes of 6.6.3, which was not published",
+        "de": "Enthält Änderungen von 6.6.3, nicht veröffentlicht",
+        "ru": "Содержит изменения из 6.6.3, которые не были опубликованы",
+        "pt": "Contém as mudanças da 6.6.3, que não foi publicada",
+        "nl": "Bevat de wijzigingen van 6.6.3, dat niet werd gepubliceerd",
+        "fr": "Contient les modifications du 6.6.3, qui n'a pas été publié",
+        "it": "Contiene le modifiche del 6.6.3, non pubblicato",
+        "es": "Contiene los cambios de la 6.6.3, que no se publicó",
+        "pl": "Zawiera zmiany z 6.6.3, które nie zostały opublikowane",
+        "uk": "Містить зміни 6.6.3, які не були опубліковані",
+        "zh-cn": "包含 6.6.3 的更改，但尚未发布"
+      },
       "6.6.3": {
         "en": "Sentry no longer sends a session on every page load (only errors are reported)",
         "de": "Sentry sendet nicht mehr bei jedem Seitenaufruf eine Sitzung (nur Fehler)",
@@ -80,19 +93,6 @@
         "pl": "Dodano komunikat „help”: opis wszystkich wiadomości dla agentów AI (np. pi-agent) oraz common.supportedMessages.help",
         "uk": "Додано повідомлення «help»: опис всіх повідомлень для агентів AI (наприклад, pi-agent) та common.supportedMessages.help",
         "zh-cn": "添加了 “帮助” 消息：对 AI 代理（例如 pi-agent）的所有消息的描述，以及 common.supportedMessages.Help"
-      },
-      "6.4.1": {
-        "en": "Fixed the build with echarts-for-react 3.1.0: version 6.4.0 failed to build and was not published, this version contains its changes",
-        "de": "Build mit Echarts-for-React 3.1.0 behoben: Version 6.4.0 schlug fehl und wurde nicht veröffentlicht, sie enthält Änderungen",
-        "ru": "Исправлена сборка с помощью echarts-for-react 3.1.0: версия 6.4.0 не была собрана и не была опубликована, эта версия содержит изменения",
-        "pt": "Corrigido o build com echarts-for-react 3.1.0: a versão 6.4.0 falhou e não foi publicada, esta versão contém mudanças",
-        "nl": "De build is opgelost met echarts-for-react 3.1.0: versie 6.4.0 kon niet worden gebouwd en werd niet gepubliceerd, deze versie bevat de wijzigingen",
-        "fr": "Correction de la version avec echarts-for-react 3.1.0 : la version 6.4.0 n'a pas été créée et n'a pas été publiée. Elle contient des modifications",
-        "it": "Risolto il problema con echarts-for-react 3.1.0: la versione 6.4.0 non è stata compilata e non è stata pubblicata",
-        "es": "Se corrigió la compilación con echarts-for-react 3.1.0: la versión 6.4.0 no se compiló y no se publicó, esta versión contiene sus cambios",
-        "pl": "Naprawiono kompilację z echarts-for-response 3.1.0: wersja 6.4.0 nie została skompilowana i nie została opublikowana, ta wersja zawiera zmiany",
-        "uk": "Виправлено збірку з echarts-for-react 3.1.0: версія 6.4.0 не змогла зібрати і не була опублікована, ця версія містить її зміни",
-        "zh-cn": "修复了使用 echarts-for-react 3.1.0 构建失败的版本：版本 6.4.0 无法构建且未发布，此版本包含其更改"
       }
     },
     "titleLang": {
