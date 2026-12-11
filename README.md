@@ -218,7 +218,7 @@ You can debug view charts locally with:
   -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 6.6.2 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 6.6.1, which was not published
 
 ### 6.6.1 (2026-12-11)
@@ -237,9 +237,6 @@ You can debug view charts locally with:
 
 ### 6.5.0 (2026-11-19)
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 6.4.1 (2026-11-17)
-- (@GermanBluefox) Fixed the build with echarts-for-react 3.1.0: version 6.4.0 failed to build and was not published, this version contains its changes
 
 ## License
 

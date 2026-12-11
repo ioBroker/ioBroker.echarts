@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "echarts",
-    "version": "6.6.1",
+    "version": "6.6.2",
     "news": {
+      "6.6.2": {
+        "en": "Contains the changes of 6.6.1, which was not published",
+        "de": "Enthält die Änderungen von 6.6.1, unveröffentlicht",
+        "ru": "Содержит изменения 6.6.1, которые не были опубликованы",
+        "pt": "Contém as mudanças da 6.6.1, que não foi publicada",
+        "nl": "Bevat de wijzigingen van 6.6.1, dat niet werd gepubliceerd",
+        "fr": "Contient les modifications de la 6.6.1, qui n'a pas été publiée",
+        "it": "Contiene le modifiche del 6.6.1, non pubblicato",
+        "es": "Contiene los cambios de la 6.6.1, que no se publicó",
+        "pl": "Zawiera zmiany z 6.6.1, które nie zostały opublikowane",
+        "uk": "Містить зміни 6.6.1, які не були опубліковані",
+        "zh-cn": "包含 6.6.1 的更改，但尚未发布"
+      },
       "6.6.1": {
         "en": "Live update does not start a new read while the previous one is still running (#1325)\nadmin shows where the charts use states (message `getStateUsages`)",
         "de": "Live-Update beginnt kein neues Lesen, solange das vorherige läuft (#1325)\nAdmin zeigt, wo die Charts Staaten verwenden (Meldung `getStateUsages`)",
@@ -80,19 +93,6 @@
         "pl": "Wykres może pokazywać strzałkę z każdej strony, która przesuwa przedział czasowy o własną długość: tydzień wstecz dla „7 dni”, miesiąc wcześniej dla „tego miesiąca”. Po kliknięciu wykresu klawisze strzałek ← i → zrób to samo. Opcja „Pokaż strzałki dla poprzedniego i następnego okresu” znajduje się w ustawieniach czasu ustawienia wstępnego; działa dla linii i prętów, które pozostają na rastrze dni, tygodni lub miesięcy. Powrót do teraźniejszości przywraca aktualizację na żywo\nDodano krótką formę manifestów komponentów internetowych (tag, nazwa, ikona, rozmiar) do `common.webcomponents`, aby hosty takie jak Aura mogli wymienić komponenty przed zainstalowaniem adaptera; kompilacja zapisuje go za pomocą `iob-web-components sync-io-package`\nZaktualizowane pakiety\nEdytor wymienia stany uruchomionej instancji historii z odpowiedzi na „GetEnableDDPS”, a nie tylko z „common.custom”, więc stany, które rejestrator sam wybiera, pojawiają się również",
         "uk": "Діаграма може показувати стрілку з кожної сторони, яка переміщує часовий діапазон на власну довжину: тиждень назад для «7 днів», місяць до цього для «цього місяця». Після натискання в діаграму клавіші зі стрілками ← і → роблять те ж саме. Опція «Показати стрілки для попереднього та наступного періоду» знаходиться в налаштуваннях часу пресета; він працює для ліній та для смуг, які залишаються на своєму растрові днів, тижнів або місяців. Крок вперед назад до сьогодення повертає оновлення в прямому ефірі\nДодано коротку форму маніфестів веб-компонента (тег, ім'я, піктограма, розмір) до `Common.WebComponents`, щоб такі хости, як Aura, могли перелічити компоненти до встановлення адаптера; збірка записує його за допомогою `iob-web-components sync-io-package`\nОновлені пакети\nРедактор перераховує стани запущеного екземпляра історії з його відповіді на `getEnabledDPS`, а більше не лише з `common.custom`, тому стани, які записувач вибирає сам, також відображаються",
         "zh-cn": "图表可以在两侧显示一个箭头，该箭头按自己的长度移动时间范围：向后一周表示 “7 天”，前一个月表示 “本月”。点击图表后，箭头键 ← 和 → 执行相同的操作。“显示上一个和下一个周期的箭头” 选项位于预设的时间设置中；它适用于折线和条形图，它们保留在天、周或月的栅格上。向前迈回现在，实时更新又回来了\n将 Web 组件清单（标签、名称、图标、大小）的简写形式添加到 `common.webComponents` 中，这样像 Aura 这样的主机就可以在安装适配器之前列出组件；该版本使用 `iob-web-components sync-io-package` 写入组件\n更新的软件包\n编辑器从对 getEnabledDPS 的答案中列出正在运行的历史实例的状态，而不再仅限于 “common.custom”，因此记录器自己选择的状态也会出现"
-      },
-      "6.3.0": {
-        "en": "Added web component `<iob-echarts-chart>` for Aura and other hosts (`common.webComponents`)\nFixed: a chart drawn without iframe kept the first fixed time range and ignored every later one",
-        "de": "Webkomponente <iob-echarts-chart>für Aura und andere Hosts hinzugefügt (Common.WebComponents)\nBehoben: Ein Diagramm ohne Iframe behielt den ersten festen Zeitraum und ignorierte",
-        "ru": "Добавлен веб-компонент <iob-echarts-chart>`для Aura и других хостов (`Common.webcomponents`)\nИсправлено: диаграмма, нарисованная без iframe, сохраняла первый фиксированный временной диапазон и игнорировалась каждый последующий",
-        "pt": "Adição do componente web `<iob-echarts-chart>` para Aura e outros hosts (`common.webComponents`)\nFixo: um gráfico sem iframe manteve o primeiro intervalo fixo e ignorou o posterior",
-        "nl": "Webcomponent `<iob-echarts-chart>` toegevoegd voor Aura en andere hosts (`Common.WebComponents`)\nOpgelost: bij een diagram dat zonder iframe werd getekend, bleef het eerste vaste tijdbereik behouden en werd elke latere periode genegeerd",
-        "fr": "Ajout d'un composant Web <iob-echarts-chart>pour Aura et les autres hébergeurs (common.WebComponents`)\nCorrigé : un graphique dessiné sans iframe conservait la première plage horaire et ignorait la suivante",
-        "it": "Aggiunto componente web <iob-echarts-chart>per Aura e altri host (Common.WebComponents)\nRisolto: un grafico senza iframe manteneva il primo intervallo fisso e lo ignorava",
-        "es": "Se ha añadido un componente web <iob-echarts-chart>para Aura y otros hosts (`Common.WebComponents`)\nCorregido: un gráfico dibujado sin iframe mantenía el primer rango temporal fijo y se ignoraba cada vez",
-        "pl": "Dodano komponent sieciowy `<iob-echarts-chart>` dla Aura i innych hostów (`common.webcomponents`)\nNaprawiono: wykres narysowany bez iframe zachował pierwszy stały zakres czasu i ignorował co późniejszy",
-        "uk": "Додано веб-компонент `<iob-echarts-chart>` для Aura та інших хостів (`Common.WebComponents`)\nВиправлено: діаграма, намальована без iframe, зберігала перший фіксований часовий діапазон і ігнорувала кожен пізній",
-        "zh-cn": "为 <iob-echarts-chart>Aura 和其他主机添加了 Web 组件 ``(`common.webComponents`)\n修复：在没有iframe的情况下绘制的图表保留了第一个固定时间范围，每隔一段时间就会忽略一次"
       }
     },
     "titleLang": {
