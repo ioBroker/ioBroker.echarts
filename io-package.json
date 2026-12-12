@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "echarts",
-    "version": "6.6.4",
+    "version": "6.6.5",
     "news": {
       "6.6.5": {
         "en": "Fixed: the automatic border of a Y axis with a range of 1 or less is rounded now; the axis showed e.g. \"15.450000000000001\" instead of \"15.45\"\nFixed: the vis-2 widget showed untranslated texts like \"echarts_aggregate\" and \"echarts_5 minutes\" for a chart without a preset; the aggregation types can be translated now",
@@ -93,19 +93,6 @@
         "pl": "Pomoc dla agentów AI opisuje wykresy bez presetu (stany i zakres czasu w wiadomości), np. „temperatura na zewnątrz z dzisiaj”, oraz jak wysłać wykres komunikatorem\nNaprawiono: wiadomość „send” z rendererem „pdf” odpowiada teraz plikiem PDF zamiast nigdy nie odpowiadać; błąd podczas renderowania lub zapisu `fileOnDisk` również jest zwracany jako błąd\nNaprawiono: wiadomość „send” zwraca teraz błędy z ich treścią zamiast pustego obiektu\nNaprawiono: wiadomość „send” z nieznanym presetem odpowiada teraz błędem zamiast wcale nie odpowiadać",
         "uk": "Довідка для ШІ-агентів описує графіки без пресету (стани та період у повідомленні), наприклад «температура надворі за сьогодні», і як надіслати графік через месенджер\nВиправлено: повідомлення «send» з рендерером «pdf» тепер відповідає PDF-файлом, а не мовчить; помилка під час рендерингу чи запису `fileOnDisk` теж повертається як помилка\nВиправлено: повідомлення «send» тепер повертає помилки з їхнім текстом, а не порожній об'єкт\nВиправлено: повідомлення «send» з невідомим пресетом тепер відповідає помилкою, а не мовчить",
         "zh-cn": "AI 代理的帮助说明了没有预设的图表（在消息中给出状态和时间范围），例如“今天的室外温度”，以及如何通过即时通讯工具发送图表\n修复：使用渲染器“pdf”的消息“send”现在会返回 PDF，而不是一直不回复；渲染或写入 `fileOnDisk` 失败时也会返回错误\n修复：消息“send”现在返回带有错误文本的错误，而不是空对象\n修复：使用未知预设的消息“send”现在返回错误，而不是完全不回复"
-      },
-      "6.5.0": {
-        "en": "Added the message \"help\": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help",
-        "de": "Nachricht „help“ hinzugefügt: Beschreibung aller Nachrichten für KI-Agenten (z. B. pi-agent) und common.supportedMessages.Help",
-        "ru": "Добавлено сообщение «help»: описание всех сообщений для агентов искусственного интеллекта (например, pi-agent) и common.supportedMessages.help",
-        "pt": "Adicionou a mensagem “help”: uma descrição de todas as mensagens dos agentes de IA (p. ex. pi-agent) e common.supportedMessages.help",
-        "nl": "Het bericht „help” toegevoegd: een beschrijving van alle berichten voor AI-agenten (bijv. pi-agent) en Common.SupportedMessages.help",
-        "fr": "Ajout du message « help » : description de tous les messages des agents IA (p.ex. pi-agent) et common.supportedMessages.help",
-        "it": "Aggiunto «help»: una descrizione di tutti i messaggi per gli agenti AI (ad es. pi-agent) e common.supportedmessages.help",
-        "es": "Añadió el mensaje «help»: una descripción de todos los mensajes de los agentes de IA (p. ej. pi-agent) y common.SupportedMessages.Help",
-        "pl": "Dodano komunikat „help”: opis wszystkich wiadomości dla agentów AI (np. pi-agent) oraz common.supportedMessages.help",
-        "uk": "Додано повідомлення «help»: опис всіх повідомлень для агентів AI (наприклад, pi-agent) та common.supportedMessages.help",
-        "zh-cn": "添加了 “帮助” 消息：对 AI 代理（例如 pi-agent）的所有消息的描述，以及 common.supportedMessages.Help"
       }
     },
     "titleLang": {
