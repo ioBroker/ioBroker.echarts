@@ -218,6 +218,10 @@ You can debug view charts locally with:
   -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Fixed: the automatic border of a Y axis with a range of 1 or less is rounded now; the axis showed e.g. "15.450000000000001" instead of "15.45"
+* (@GermanBluefox) Fixed: the vis-2 widget showed untranslated texts like "echarts_aggregate" and "echarts_5 minutes" for a chart without a preset; the aggregation types can be translated now
+
 ### 6.6.4 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 6.6.3, which was not published
 

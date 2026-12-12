@@ -160,8 +160,14 @@ backend resolves modules as `Node16` (CommonJS) and would otherwise pick echarts
 declarations while `src-chart` (Bundler resolution) picks `.d.ts` — two unrelated type identities
 for the same names. The attribute is valid under both, so it lives in the shared source.
 
-`baseUrl` is deprecated in TS 6 / removed in TS 7 and has been dropped from all tsconfigs; `paths`
+`baseUrl` is deprecated in TS 6 / removed in TS 7 and has been dropped from the tsconfigs; `paths`
 works without it. `moduleResolution: node` (node10) is likewise gone — the backend uses `Node16`.
+Exception: `src-devices` still carries `baseUrl`, `moduleResolution: Node` and `esModuleInterop: false`;
+that only works because it resolves TypeScript 5.9.3 transitively.
+
+**`src-widgets` pins `typescript: 6.0.3` in its own devDependencies.** Without it,
+`@module-federation/dts-plugin` hoists TypeScript 7 into `src-widgets/node_modules`, and `tsc` there
+refuses the config. `src-devices` uses the same plugin; pin it there too before it picks up TS 7.
 
 ## Conventions
 

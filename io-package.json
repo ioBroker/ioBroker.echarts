@@ -3,6 +3,19 @@
     "name": "echarts",
     "version": "6.6.4",
     "news": {
+      "6.6.5": {
+        "en": "Fixed: the automatic border of a Y axis with a range of 1 or less is rounded now; the axis showed e.g. \"15.450000000000001\" instead of \"15.45\"\nFixed: the vis-2 widget showed untranslated texts like \"echarts_aggregate\" and \"echarts_5 minutes\" for a chart without a preset; the aggregation types can be translated now",
+        "de": "Behoben: Die automatische Grenze einer Y-Achse mit einem Bereich von 1 oder weniger wird jetzt gerundet; die Achse zeigte z. B. „15.450000000000001“ statt „15.45“\nBehoben: Das vis-2-Widget zeigte bei einem Diagramm ohne Preset unübersetzte Texte wie „echarts_aggregate“ und „echarts_5 minutes“; die Aggregationsarten sind jetzt übersetzt",
+        "ru": "Исправлено: автоматическая граница оси Y с диапазоном 1 или меньше теперь округляется; ось показывала, например, «15.450000000000001» вместо «15.45»\nИсправлено: виджет vis-2 показывал для графика без пресета непереведённые тексты вроде «echarts_aggregate» и «echarts_5 minutes»; типы агрегации теперь переведены",
+        "pt": "Corrigido: o limite automático de um eixo Y com um intervalo de 1 ou menos agora é arredondado; o eixo mostrava p. ex. \"15.450000000000001\" em vez de \"15.45\"\nCorrigido: o widget do vis-2 mostrava textos não traduzidos como \"echarts_aggregate\" e \"echarts_5 minutes\" num gráfico sem preset; os tipos de agregação agora estão traduzidos",
+        "nl": "Opgelost: de automatische grens van een Y-as met een bereik van 1 of minder wordt nu afgerond; de as toonde bijv. \"15.450000000000001\" in plaats van \"15.45\"\nOpgelost: de vis-2-widget toonde bij een grafiek zonder preset onvertaalde teksten zoals \"echarts_aggregate\" en \"echarts_5 minutes\"; de aggregatietypen zijn nu vertaald",
+        "fr": "Corrigé : la limite automatique d'un axe Y avec une plage de 1 ou moins est désormais arrondie ; l'axe affichait p. ex. « 15.450000000000001 » au lieu de « 15.45 »\nCorrigé : le widget vis-2 affichait des textes non traduits comme « echarts_aggregate » et « echarts_5 minutes » pour un graphique sans preset ; les types d'agrégation sont désormais traduits",
+        "it": "Corretto: il limite automatico di un asse Y con un intervallo di 1 o meno ora viene arrotondato; l'asse mostrava ad es. \"15.450000000000001\" invece di \"15.45\"\nCorretto: il widget di vis-2 mostrava testi non tradotti come \"echarts_aggregate\" e \"echarts_5 minutes\" per un grafico senza preset; i tipi di aggregazione ora sono tradotti",
+        "es": "Corregido: el límite automático de un eje Y con un rango de 1 o menos ahora se redondea; el eje mostraba p. ej. \"15.450000000000001\" en lugar de \"15.45\"\nCorregido: el widget de vis-2 mostraba textos sin traducir como \"echarts_aggregate\" y \"echarts_5 minutes\" para un gráfico sin preset; los tipos de agregación ahora están traducidos",
+        "pl": "Naprawiono: automatyczna granica osi Y o zakresie 1 lub mniejszym jest teraz zaokrąglana; oś pokazywała np. „15.450000000000001” zamiast „15.45”\nNaprawiono: widżet vis-2 pokazywał dla wykresu bez presetu nieprzetłumaczone teksty, takie jak „echarts_aggregate” i „echarts_5 minutes”; typy agregacji są teraz przetłumaczone",
+        "uk": "Виправлено: автоматична межа осі Y з діапазоном 1 або менше тепер округлюється; вісь показувала, наприклад, «15.450000000000001» замість «15.45»\nВиправлено: віджет vis-2 показував для графіка без пресету неперекладені тексти на кшталт «echarts_aggregate» і «echarts_5 minutes»; типи агрегації тепер перекладено",
+        "zh-cn": "修复：范围为 1 或更小的 Y 轴的自动边界现在会取整；之前坐标轴会显示例如“15.450000000000001”而不是“15.45”\n修复：vis-2 小部件在没有预设的图表中显示未翻译的文本，例如“echarts_aggregate”和“echarts_5 minutes”；聚合类型现在已翻译"
+      },
       "6.6.4": {
         "en": "Contains the changes of 6.6.3, which was not published",
         "de": "Enthält Änderungen von 6.6.3, nicht veröffentlicht",
