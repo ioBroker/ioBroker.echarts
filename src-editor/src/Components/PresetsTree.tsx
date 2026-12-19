@@ -318,6 +318,34 @@ class PresetsTree extends Component<PresetsTreeProps, PresetsTreeState> {
         await this.props.socket.subscribeObject(`${this.props.adapterName}.0.*`, this.onPresetChange);
     }
 
+    componentDidUpdate(prevProps: PresetsTreeProps): void {
+        // The selection came from the address, e.g. a link from admin: open the folders of the preset to show it
+        if (this.props.scrollToSelect && !prevProps.scrollToSelect) {
+            this.openFoldersOf(this.props.selectedId);
+        }
+    }
+
+    /**
+     * Opens the folders above a preset
+     *
+     * @param presetId ID of the preset, e.g. `echarts.0.Heating.Living.Temperatures`
+     */
+    openFoldersOf(presetId: string): void {
+        if (typeof presetId !== 'string' || !presetId.startsWith(`${this.props.adapterName}.`)) {
+            return;
+        }
+        // echarts.0.<folder>.<folder>.<name>: a folder is opened by its prefix, e.g. `Heating.Living`
+        const folders = presetId.split('.').slice(2, -1);
+        const missing = folders
+            .map((_folder, i) => folders.slice(0, i + 1).join('.'))
+            .filter(prefix => !this.state.presetsOpened.includes(prefix));
+        if (missing.length) {
+            const presetsOpened = [...this.state.presetsOpened, ...missing];
+            window.localStorage.setItem('App.echarts.presets.opened', JSON.stringify(presetsOpened));
+            this.setState({ presetsOpened });
+        }
+    }
+
     async componentWillUnmount(): Promise<void> {
         if (this.scrollTimeout) {
             clearTimeout(this.scrollTimeout);

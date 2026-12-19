@@ -24,7 +24,9 @@ if (window.location.host !== 'localhost:3000' && window.sentryDSN) {
     Sentry.init({
         dsn: window.sentryDSN,
         release: `iobroker.${window.adapterName}@${pack.version}`,
-        integrations: [Sentry.dedupeIntegration()],
+        // Only the errors: without this filter Sentry adds its default integrations (dedupe is one of them)
+        // including the session tracking, which sends a request on every page load.
+        integrations: integrations => integrations.filter(integration => integration.name !== 'BrowserSession'),
         beforeSend(event /* , hint */) {
             let ignore = false;
 
