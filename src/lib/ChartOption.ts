@@ -2017,6 +2017,8 @@ class ChartOption {
             },
             orient: this.config.legendDirection || 'horizontal',
             selected: {},
+            // echarts draws the legend at z 4 and the marks at z 5, so the marks would cover the legend
+            z: 10,
         };
 
         // if (legend.height) {
