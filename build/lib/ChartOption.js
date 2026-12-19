@@ -43,6 +43,19 @@ function niceScale(value) {
     const step = NICE_STEPS.find(one => one * magnitude >= target) || 10;
     return (value < 0 ? -1 : 1) * step * magnitude;
 }
+/**
+ * Takes the noise of floating point off a number: `15.4 + 0.05` is `15.450000000000001`, and
+ * `14.85 * 100` is `1484.9999999999998`, which `Math.floor` would turn into 1484.
+ */
+function withoutNoise(value) {
+    // 15 digits: the noise sits in the 17th, and a counter like 1234567890123.45 keeps all of its own
+    return parseFloat(value.toPrecision(15));
+}
+/** The border of an axis, rounded outwards to steps of `1 / factor` (factor is a power of ten) */
+function roundBorder(value, factor, up) {
+    const scaled = withoutNoise(value * factor);
+    return (up ? Math.ceil(scaled) : Math.floor(scaled)) / factor;
+}
 const GAUGE_POINTER = 'path://M2.9,0.7L2.9,0.7c1.4,0,2.6,1.2,2.6,2.6v115c0,1.4-1.2,2.6-2.6,2.6l0,0c-1.4,0-2.6-1.2-2.6-2.6V3.3C0.3,1.9,1.4,0.7,2.9,0.7z';
 const BR_TAG = /\s*<\s*br\s*\/?\s*>\s*/gi;
 const THEMES = {
@@ -936,6 +949,12 @@ class ChartOption {
                     else if (diff > 1) {
                         yMin = Math.floor(yMin * 10) / 10;
                     }
+                    else if (diff > 0) {
+                        // A range of 1 or less was left as the reserve made it, with all the noise
+                        // of floating point - the axis printed "15.450000000000001". One digit more
+                        // than the range has keeps the step below the reserve of 10%.
+                        yMin = roundBorder(yMin, 10 ** (1 - Math.floor(Math.log10(diff))), false);
+                    }
                     // The reserve and the rounding must not open a negative area that holds no value at
                     // all. A line that really needs the place below zero sets its own minimum.
                     if (dataMin >= 0 && yMin < 0) {
@@ -962,6 +981,9 @@ class ChartOption {
                     }
                     else if (diff > 1) {
                         yMax = Math.floor(yMax * 10) / 10;
+                    }
+                    else if (diff > 0) {
+                        yMax = roundBorder(yMax, 10 ** (1 - Math.floor(Math.log10(diff))), true);
                     }
                     // The same on the other side for values that are never positive
                     if (dataMax <= 0 && yMax > 0) {
@@ -1256,6 +1278,11 @@ class ChartOption {
         }
         if (interpolated) {
             simpleValue = Math.round(simpleValue * 10000) / 10000;
+        }
+        // Without a number of digits the value is printed as it is, and the sum or the border an
+        // axis computed may carry the noise of floating point ("15.450000000000001")
+        if (typeof simpleValue === 'number' && isFinite(simpleValue)) {
+            simpleValue = withoutNoise(simpleValue);
         }
         if (this.config.useComma) {
             simpleValue = parseFloat(simpleValue) || 0;
