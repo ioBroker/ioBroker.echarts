@@ -413,8 +413,14 @@ export default class Echarts extends (window.visRxWidget as typeof VisRxWidget)<
                             default: 'minmax',
                             hidden: '!data.history_oid || data.chartType === "auto" || !data.chartType',
                             type: 'select',
-                            noTranslation: true,
-                            options: ['minmax', 'average', 'min', 'max', 'total', 'raw'],
+                            options: [
+                                { value: 'minmax', label: 'aggregate_minmax' },
+                                { value: 'average', label: 'aggregate_average' },
+                                { value: 'min', label: 'aggregate_min' },
+                                { value: 'max', label: 'aggregate_max' },
+                                { value: 'total', label: 'aggregate_total' },
+                                { value: 'raw', label: 'aggregate_raw' },
+                            ],
                         },
                         {
                             label: 'live',
@@ -423,7 +429,7 @@ export default class Echarts extends (window.visRxWidget as typeof VisRxWidget)<
                             type: 'select',
                             hidden: '!data.history_oid',
                             options: [
-                                { value: '', label: 'none' },
+                                { value: '', label: 'live_off' },
                                 { value: '5', label: '5 seconds' },
                                 { value: '10', label: '10 seconds' },
                                 { value: '15', label: '15 seconds' },
