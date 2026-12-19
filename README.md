@@ -220,6 +220,7 @@ You can debug view charts locally with:
 ## Changelog
 ### **WORK IN PROGRESS**
 * (@krobipd) A new actual value in the legend redraws only the legend instead of building the whole chart again, so charts with actual values in the legend need much less CPU
+* (@GermanBluefox) Legend is drawn above the marks now (#1328)
 
 ### 6.6.5 (2026-12-12)
 * (@GermanBluefox) Fixed: the automatic border of a Y axis with a range of 1 or less is rounded now; the axis showed e.g. "15.450000000000001" instead of "15.45"
