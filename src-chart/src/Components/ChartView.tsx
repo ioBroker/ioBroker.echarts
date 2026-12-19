@@ -1741,7 +1741,7 @@ class ChartView extends React.Component<ChartViewProps, ChartViewState> {
                             <Select
                                 value={this.state.headerFormat}
                                 onChange={e => {
-                                    const headerFormat = e.target.value as 'id' | 'name' | 'both';
+                                    const headerFormat = e.target.value;
                                     window.localStorage.setItem('Chart.csvHeader', headerFormat);
                                     this.setState({ headerFormat });
                                 }}
