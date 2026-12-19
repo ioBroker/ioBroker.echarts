@@ -36,6 +36,10 @@
   "Select lines to show": "Выберите строки для отображения",
   "Time format": "Формат времени",
   "Time stamp in milliseconds": "Отметка времени в миллисекундах",
+  "Column header": "Заголовок столбца",
+  "Object ID": "ID объекта",
+  "Line name": "Имя линии",
+  "Name and ID": "Имя и ID",
   "Unfortunately your browser does not support this feature": "К сожалению, ваш браузер не поддерживает эту функцию",
   "Unselect all": "Снять все"
 }

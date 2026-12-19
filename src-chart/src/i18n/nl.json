@@ -36,6 +36,10 @@
   "Select lines to show": "Selecteer lijnen om weer te geven",
   "Time format": "Tijd formaat",
   "Time stamp in milliseconds": "Tijdstempel in milliseconden",
+  "Column header": "Kolomkop",
+  "Object ID": "Object-ID",
+  "Line name": "Lijnnaam",
+  "Name and ID": "Naam en ID",
   "Unfortunately your browser does not support this feature": "Helaas ondersteunt uw browser deze functie niet",
   "Unselect all": "Deselecteer alles"
 }

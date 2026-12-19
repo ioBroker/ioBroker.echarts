@@ -36,6 +36,10 @@
   "Select lines to show": "选择要显示的行",
   "Time format": "时间格式",
   "Time stamp in milliseconds": "以毫秒为单位的时间戳",
+  "Column header": "列标题",
+  "Object ID": "对象 ID",
+  "Line name": "线名称",
+  "Name and ID": "名称和 ID",
   "Unfortunately your browser does not support this feature": "不幸的是，您的浏览器不支持此功能",
   "Unselect all": "全部取消选择"
 }

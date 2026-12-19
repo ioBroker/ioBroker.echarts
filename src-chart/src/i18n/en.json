@@ -36,6 +36,10 @@
   "Select lines to show": "Select lines to show",
   "Time format": "Time format",
   "Time stamp in milliseconds": "Time stamp in milliseconds",
+  "Column header": "Column header",
+  "Object ID": "Object ID",
+  "Line name": "Line name",
+  "Name and ID": "Name and ID",
   "Unfortunately your browser does not support this feature": "Unfortunately your browser does not support this feature",
   "Unselect all": "Unselect all"
 }

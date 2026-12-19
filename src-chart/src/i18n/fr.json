@@ -36,6 +36,10 @@
   "Select lines to show": "Sélectionnez les lignes à afficher",
   "Time format": "Format de l'heure",
   "Time stamp in milliseconds": "Horodatage en millisecondes",
+  "Column header": "En-tête de colonne",
+  "Object ID": "ID de l'objet",
+  "Line name": "Nom de la ligne",
+  "Name and ID": "Nom et ID",
   "Unfortunately your browser does not support this feature": "Malheureusement, votre navigateur ne prend pas en charge cette fonctionnalité",
   "Unselect all": "Tout déselectionner"
 }

@@ -37,7 +37,17 @@ import type { ChartConfig, ChartConfigMore, ChartRelativeEnd } from '../../src/t
 
 import { toChartConnection } from './connection';
 import { getPresetId, RANGES, RELATIVE_ENDS, TAG, type ChartSettings } from './constants';
-import { fileName, readTimeFormat, saveText, saveUrl, storeTimeFormat, toCsv } from './download';
+import {
+    csvHeaders,
+    fileName,
+    readHeaderFormat,
+    readTimeFormat,
+    saveText,
+    saveUrl,
+    storeHeaderFormat,
+    storeTimeFormat,
+    toCsv,
+} from './download';
 import { init, type ECharts } from './echarts';
 import { ICONS, svgIcon } from './icons';
 import { PanZoom } from './panZoom';
@@ -1080,6 +1090,7 @@ class EchartsChart extends IobWebComponent<ChartSettings> {
         }
         const lang = this.systemLang;
         let timeFormat = readTimeFormat();
+        let headerFormat = readHeaderFormat();
         let excludes: string[] = [];
 
         if (config.l.length > 1) {
@@ -1094,9 +1105,18 @@ class EchartsChart extends IobWebComponent<ChartSettings> {
                         { value: 'ts', label: word(lang, 'timestamp') },
                     ],
                 },
+                headerFormat: {
+                    type: 'select',
+                    label: word(lang, 'columnHeader'),
+                    options: [
+                        { value: 'id', label: word(lang, 'objectId') },
+                        { value: 'name', label: word(lang, 'lineName') },
+                        { value: 'both', label: word(lang, 'nameAndId') },
+                    ],
+                },
                 lines: { type: 'header', text: word(lang, 'linesToExport') },
             };
-            const data: WebComponentSettings = { timeFormat };
+            const data: WebComponentSettings = { timeFormat, headerFormat };
             config.l.forEach((line, i) => {
                 items[`line${i}`] = {
                     type: 'checkbox',
@@ -1119,6 +1139,11 @@ class EchartsChart extends IobWebComponent<ChartSettings> {
                 timeFormat = format;
                 storeTimeFormat(timeFormat);
             }
+            const header = result.headerFormat;
+            if (header === 'id' || header === 'name' || header === 'both') {
+                headerFormat = header;
+                storeHeaderFormat(headerFormat);
+            }
             excludes = config.l.filter((_line, i) => !result[`line${i}`]).map(line => line.id);
             if (excludes.length === config.l.length) {
                 return;
@@ -1133,7 +1158,7 @@ class EchartsChart extends IobWebComponent<ChartSettings> {
             if (
                 !saveText(
                     this.#frame,
-                    toCsv(values, timeFormat),
+                    toCsv(values, timeFormat, csvHeaders(Object.keys(values), config.l, headerFormat)),
                     fileName(new Date(info.xMin), name, 'csv'),
                     'text/csv;charset=utf-8',
                 )
