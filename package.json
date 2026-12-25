@@ -21,7 +21,7 @@
     "url": "https://github.com/ioBroker/ioBroker.echarts"
   },
   "optionalDependencies": {
-    "canvas": "^3.2.3",
+    "canvas": "^3.2.5",
     "echarts": "^6.1.0",
     "jsdom": "^31.0.1"
   },
