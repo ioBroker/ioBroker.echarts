@@ -41,7 +41,7 @@
     "@iobroker/vis-2-widgets-react-dev": "^4.0.4",
     "@iobroker/web-components": "^0.8.0",
     "@mui/icons-material": "^9.5.0",
-    "@mui/material": "^9.5.0",
+    "@mui/material": "^9.6.0",
     "@tsconfig/node20": "^20.1.11",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^22.20.8",
