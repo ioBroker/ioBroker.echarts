@@ -23,7 +23,7 @@
   "optionalDependencies": {
     "canvas": "^3.2.3",
     "echarts": "^6.1.0",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.3.0"
   },
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
