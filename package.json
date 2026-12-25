@@ -26,7 +26,7 @@
     "jsdom": "^31.0.1"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3",
+    "@iobroker/adapter-core": "^3.5.0",
     "moment": "^2.31.0"
   },
   "devDependencies": {
