@@ -52,7 +52,7 @@
     "puppeteer": "^25.18.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.2"
   },
   "main": "build/main.js",
   "files": [
