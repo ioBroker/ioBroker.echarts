@@ -30,7 +30,7 @@
         "vite-plugin-commonjs": "^0.10.4"
     },
     "devDependencies": {
-        "typescript": "6.0.3"
+        "typescript": "7.1.2"
     },
     "scripts": {
         "start": "vite --port 4173",
