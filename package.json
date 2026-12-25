@@ -37,7 +37,7 @@
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/gui-components": "^10.4.14",
     "@iobroker/legacy-testing": "^4.0.2",
-    "@iobroker/testing": "^6.3.4",
+    "@iobroker/testing": "^6.3.6",
     "@iobroker/vis-2-widgets-react-dev": "^4.0.4",
     "@iobroker/web-components": "^0.8.0",
     "@mui/icons-material": "^9.6.0",
