@@ -1965,6 +1965,28 @@ class ChartModel {
         return typeof result === 'number' && Number.isFinite(result) ? result : null;
     }
 
+    /**
+     * The conversion formula of a line as a function, or `undefined` if the line has no valid one.
+     *
+     * It is compiled by the first use, no matter if a value of the history or the current value needs it: a
+     * line that shows only the current value never reads the history.
+     */
+    private getConvertFunction(line: ChartLineConfig): ((val: number) => number) | undefined {
+        const formula = line.convert?.trim();
+        if (!formula) {
+            return undefined;
+        }
+        if (!this.convertFunctions[formula]) {
+            const convert = formula.includes('return') ? formula : `return ${formula}`;
+            try {
+                this.convertFunctions[formula] = new Function('val', convert) as (val: number) => number;
+            } catch (e) {
+                console.error(`[ChartModel] Cannot parse convert function: ${e}`);
+            }
+        }
+        return this.convertFunctions[formula];
+    }
+
     processRawData(
         _id: string,
         line: ChartLineConfig,
@@ -2012,23 +2034,7 @@ class ChartModel {
             barCategories.forEach(() => _barSeries.push([]));
         }
 
-        let convertFunc: ((val: number) => number) | undefined;
-        if (line.convert?.trim()) {
-            if (!this.convertFunctions[line.convert.trim()]) {
-                let convert = line.convert.trim();
-                if (!convert.includes('return')) {
-                    convert = `return ${convert}`;
-                }
-                try {
-                    this.convertFunctions[line.convert.trim()] = new Function('val', convert) as (
-                        val: number,
-                    ) => number;
-                } catch (e) {
-                    console.error(`[ChartModel] Cannot parse convert function: ${e}`);
-                }
-            }
-            convertFunc = this.convertFunctions[line.convert.trim()];
-        }
+        const convertFunc = this.getConvertFunction(line);
 
         for (let i = 0; i < values.length; i++) {
             const value: number | null = ChartModel.processOneValue(values[i].val, convertFunc, yOffset);
@@ -2208,7 +2214,7 @@ class ChartModel {
                 if ((this.config.legActual || this.isCurrentValueOnly(lineConfig)) && values.length) {
                     this.actualValues[index] = ChartModel.processOneValue(
                         values[values.length - 1].val,
-                        this.convertFunctions[lineConfig.convert?.trim()],
+                        this.getConvertFunction(lineConfig),
                         lineConfig.yOffset || 0,
                     );
                 }
@@ -2270,7 +2276,7 @@ class ChartModel {
                     const state = await this.socket.getState(id);
                     this.actualValues[index] = ChartModel.processOneValue(
                         state.val,
-                        this.convertFunctions[lineConfig.convert?.trim()],
+                        this.getConvertFunction(lineConfig),
                         lineConfig.yOffset || 0,
                     );
                 } catch (e) {
@@ -2763,7 +2769,7 @@ class ChartModel {
                         if (this.actualValues) {
                             this.actualValues[index] = ChartModel.processOneValue(
                                 data[data.length - 1].val,
-                                this.convertFunctions[this.config.l[index].convert?.trim()],
+                                this.getConvertFunction(this.config.l[index]),
                                 this.config.l[index].yOffset || 0,
                             );
                         }
@@ -2776,11 +2782,17 @@ class ChartModel {
                     return;
                 }
 
-                const value = ChartModel.processOneValue(
-                    state.val,
-                    this.convertFunctions[this.config.l[index].convert?.trim()],
-                    this.config.l[index].yOffset || 0,
-                );
+                let value: number | null = null;
+                try {
+                    value = ChartModel.processOneValue(
+                        state.val,
+                        this.getConvertFunction(this.config.l[index]),
+                        this.config.l[index].yOffset || 0,
+                    );
+                } catch (e) {
+                    // The formula of the user can throw. As by the first read, there is no value then
+                    console.warn(`Cannot convert value of "${id}": ${e}`);
+                }
 
                 if (this.actualValues && this.actualValues[index] !== value) {
                     this.actualValues[index] = value;
