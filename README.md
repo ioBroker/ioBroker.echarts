@@ -218,6 +218,9 @@ You can debug view charts locally with:
   -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Fixed: the conversion formula of a line was not applied in the chart modes that show the current value (#1369)
+
 ### 6.6.6 (2026-12-19)
 * (@krobipd) A new actual value in the legend redraws only the legend instead of building the whole chart again, so charts with actual values in the legend need much less CPU
 * (@GermanBluefox) Legend is drawn above the marks now (#1328)
