@@ -1,10 +1,11 @@
 {
   "Back to editor": "返回编辑器",
-  "Change size": "改变尺寸",
+  "Change size": "更改大小",
   "Copy URL to clipboard": "将 URL 复制到剪贴板",
   "Refresh snapshots": "刷新快照",
-  "URL copied to clipboard": "网址已复制到剪贴板",
-  "back": "后退",
-  "but instance is offline": "但实例处于离线状态",
-  "root": "根文件夹"
+  "URL copied to clipboard": "URL 已复制到剪贴板",
+  "back": "返回",
+  "but instance is offline": "但实例未运行",
+  "root": "根文件夹",
+  "Echarts viewer": "E-Charts 查看器"
 }

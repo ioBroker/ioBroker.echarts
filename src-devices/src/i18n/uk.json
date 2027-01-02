@@ -1,18 +1,15 @@
 {
-    "EchartsViewer": "Діаграма Echarts",
-    "echarts_presetId": "Пресет Echarts",
-    "echarts_presetId_help": "Виберіть збережену діаграму (echarts.<екземпляр>.<назва>) для показу.",
-    "echarts_readOnly": "Лише читання",
-    "echarts_readOnly_help": "Приховати елементи масштабування та редагування у вбудованій діаграмі.",
+    "EchartsViewer": "Графік E-Charts",
+    "echarts_presetId": "Пресет E-Charts",
+    "echarts_presetId_help": "Збережений пресет графіка (echarts.<instance>.<name>) для показу.",
     "echarts_noLoader": "Приховати індикатор завантаження",
     "echarts_transparentBackground": "Прозорий фон",
-    "echarts_noPreset": "Пресет не вибрано",
-    "echarts_chartTheme": "Тема діаграми",
-    "echarts_chartTheme_help": "Замінити тему діаграми. «Авто» використовує тему сторінки.",
-    "echarts_chartTheme_auto": "Авто (як у сторінки)",
-    "echarts_chartTheme_light": "Світла",
-    "echarts_chartTheme_dark": "Темна",
-    "echarts_chartTheme_blue": "Синя",
+    "echarts_chartTheme": "Тема графіка",
+    "echarts_chartTheme_help": "Перевизначає тему графіка. «Авто» бере тему хоста.",
+    "echarts_chartTheme_auto": "Авто (тема хоста)",
+    "echarts_chartTheme_light": "Світла тема",
+    "echarts_chartTheme_dark": "Темна тема",
+    "echarts_chartTheme_blue": "Синя тема",
     "echarts_directRender": "Без iframe (експериментально)",
-    "echarts_directRender_help": "Малює діаграму у віджеті, а не в iframe: використовується вже відкрите з'єднання сторінки замість окремого для кожної плитки, і береться тема сторінки. Під час першого використання завантажується близько 1,5 МБ коду діаграми."
+    "echarts_directRender_help": "Малює графік у віджеті замість iframe: використовує наявне з’єднання сторінки замість окремого для кожної плитки й бере тему сторінки. Під час першого використання завантажує близько 1,5 МБ коду графіків."
 }

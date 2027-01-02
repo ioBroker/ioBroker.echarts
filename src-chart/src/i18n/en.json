@@ -27,8 +27,7 @@
   "No data found": "No data found",
   "Previous period": "Previous period",
   "Reset pan and zoom": "Reset pan and zoom",
-  "Save as image": "Save as image",
-  "Save chart as png": "Save chart as png",
+  "Save chart as png": "Save chart as PNG",
   "Save chart as svg": "Save chart as SVG",
   "Select all": "Select all",
   "Select lines": "Select lines",
@@ -40,6 +39,6 @@
   "Object ID": "Object ID",
   "Line name": "Line name",
   "Name and ID": "Name and ID",
-  "Unfortunately your browser does not support this feature": "Unfortunately your browser does not support this feature",
-  "Unselect all": "Unselect all"
+  "Unfortunately your browser does not support this feature": "This browser does not support this function",
+  "Unselect all": "Deselect all"
 }
