@@ -20,13 +20,13 @@ Build useful charts in ioBroker:
 ![Bars](img/bars.png)
 
 ![Radar](img/radar.png)
-Use "Actual value" aggregation for predicted result.
+Use the "Current value" aggregation for predicted result.
 
 ### One bar per data point
 
-Normally the X-axis of a bar chart is the time and every bar is one interval. With **Bar settings → One
-bar per line** the X-axis becomes the list of the lines instead: every line gets exactly one bar, which
-shows the last value of that line. Together with the aggregation "Actual value" that is the current
+Normally the X-axis of a bar chart is the time and every bar is one interval. With the chart mode **Bar
+(current value)** the X-axis becomes the list of the lines instead: every line gets exactly one bar, which
+shows the last value of that line. Together with the aggregation "Current value" that is the current
 value of every state, e.g. the consumption of every device.
 
 **Horizontal bars** turns the chart by 90°, so the names stand on the Y-axis. That is the better choice
@@ -44,7 +44,7 @@ For `vis` there is a special widget with easy selection of presets.
 ### Time range widget
 
 Beside the chart widget there is the widget "E-Charts time range". It shows the same three fields as
-the "Time" tab of the preset editor - type (relative or static), end and range - and hands the choice
+the "Time" tab of the preset editor - type (relative or static), "Until" and "Duration" - and hands the choice
 of the user to the chart widgets of the same view. Every one of the three fields can be switched off
 in the settings of the widget; a field that is switched off keeps the value that stands in its
 attribute. As long as no chart is picked under "Charts", every E-Charts widget of the view follows it.
@@ -66,14 +66,14 @@ The "Options" tab of the preset editor opens with a "Chart mode", which says wha
   checkbox "One bar per line" did; an old preset is read as this mode and keeps working.
 - **Radar** - the polar chart. It used to be a type a single line could take, which then forced every
   other line to it; an old preset is read as this mode.
-- **Gauge** - in the shape "Circles" the scale is bent into a full circle and a ring is stacked per
+- **Gauge** - in the shape "Rings" the scale is bent into a full circle and a ring is stacked per
   line, with the names and the values in the middle; in the shape "Gauge" the open scale stays and
   every line gets a pointer, with the names and the values in a row underneath.
 
 Donut and "Bar (current value)" read the states and never the history, so they need no time range and
 no aggregation.
 
-The chart modes in a vis-2 view, every chart is one preset shown with the widget "Echarts Chart":
+The chart modes in a vis-2 view, every chart is one preset shown with the widget "E-Charts":
 mixed (lines with a second Y-axis), gauge, radar, donut and bars per hour.
 
 ![Chart modes in vis-2](img/vis2-chart-modes.png)
@@ -219,6 +219,7 @@ You can debug view charts locally with:
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@Apollon77) Revised all texts and the translations
 * (@GermanBluefox) Fixed: the conversion formula of a line was not applied in the chart modes that show the current value (#1369)
 
 ### 6.6.6 (2026-12-19)
