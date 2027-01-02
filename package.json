@@ -65,7 +65,7 @@
   ],
   "scripts": {
     "test:package": "mocha test/package --exit",
-    "test:unit": "mocha test/picture.test.js test/stateUsages.test.js test/forecast.test.js test/bars.test.js --exit",
+    "test:unit": "mocha test/picture.test.js test/stateUsages.test.js test/forecast.test.js test/bars.test.js test/presetFolders.test.js --exit",
     "test:integration": "mocha ./test/*.gui.js --exit",
     "test": "npm run test:integration",
     "prepublishOnly": "npm run build",

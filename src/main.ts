@@ -38,6 +38,7 @@ import ChartOption from './lib/ChartOption';
 import { getSocket } from './lib/socketSimulator';
 import { COMMANDS, HELP } from './lib/help';
 import { pictureAnswer } from './lib/picture';
+import { planPresetFolders } from './lib/presetFolders';
 import {
     collectChartUsages,
     filterStateUsages,
@@ -134,6 +135,7 @@ class EchartsAdapter extends Adapter {
     private presetGeneration = 0;
     /** The objects of this instance are subscribed: only then the presets may be kept */
     private presetsWatched = false;
+    private foldersTimer: ioBroker.Timeout | undefined;
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -165,8 +167,31 @@ class EchartsAdapter extends Adapter {
                 this.presetGeneration++;
                 this.presetObjects = null;
                 this.stateUsages.clear();
+                // the editor moves the presets of a renamed folder one by one, so wait until it is done
+                this.clearTimeout(this.foldersTimer);
+                this.foldersTimer = this.setTimeout(() => this.syncPresetFolders(), 3000);
             }
         });
+    }
+
+    /** Every folder of the presets gets an object, and the ones created here are deleted with their last preset */
+    async syncPresetFolders(): Promise<void> {
+        try {
+            const { presets, folders } = await this.readPresetObjects();
+            const { create, remove } = planPresetFolders(presets, folders, this.namespace);
+            for (const id of create) {
+                await this.setForeignObjectNotExistsAsync(id, {
+                    type: 'folder',
+                    common: { name: id.split('.').pop() },
+                    native: { presetFolder: true },
+                });
+            }
+            for (const id of remove) {
+                await this.delForeignObjectAsync(id);
+            }
+        } catch (e) {
+            this.log.warn(`Cannot update the folders of the presets: ${e}`);
+        }
     }
 
     /** Reads the presets (objects of type chart) and the folder objects of this instance */
@@ -593,6 +618,7 @@ class EchartsAdapter extends Adapter {
         } catch (e) {
             this.log.warn(`Cannot subscribe the presets: ${e}`);
         }
+        await this.syncPresetFolders();
 
         // fix _design/chart
         let designObject: ioBroker.DesignObject | null | undefined = await this.getForeignObjectAsync('_design/chart');
