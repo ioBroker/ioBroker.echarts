@@ -140,6 +140,18 @@ You cannot define start and start in echarts settings. The start and end will be
 Aggregation is not possible either. All manipulations must be done by writing of the JSON data.
 The chart will be automatically updated every time the value changes.
 
+#### Forecasts
+
+States with the role `json.forecast` contain a forecast in the common format of ioBroker, e.g. the temperature of the next
+days or the expected PV power. Select `JSON` as the source and then the state. Nothing has to be converted:
+
+- The unit is taken from the forecast.
+- A line has its point in the middle of every interval, steps and bars begin with the interval. Gaps stay gaps.
+- The legend and the charts with one value per line show the value that applies now.
+
+Together with a line of logged values, the chart shows the past and the future on the same time axis. For bars, choose
+bars that are at least as wide as the intervals of the forecast.
+
 ### Server side rendering
 
 You can render the presets on the server and get it as base64 URL or save it on disk on in ioBroker DB:
@@ -219,6 +231,8 @@ You can debug view charts locally with:
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) The source `JSON` can show forecasts in the common format of ioBroker (role `json.forecast`)
+* (@GermanBluefox) Fixed: a JSON source with other names than `ts` and `val` disappeared from the chart when its state was updated
 * (@GermanBluefox) Fixed: the conversion formula of a line was not applied in the chart modes that show the current value (#1369)
 
 ### 6.6.6 (2026-12-19)
