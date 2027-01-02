@@ -1,1 +1,15 @@
-{}
+{
+    "EchartsViewer": "Wykres E-Charts",
+    "echarts_presetId": "Preset E-Charts",
+    "echarts_presetId_help": "Zapisany preset wykresu (echarts.<instance>.<name>) do wyświetlenia.",
+    "echarts_noLoader": "Ukryj animację ładowania",
+    "echarts_transparentBackground": "Przezroczyste tło",
+    "echarts_chartTheme": "Motyw wykresu",
+    "echarts_chartTheme_help": "Zastępuje motyw wykresu. „Auto” przejmuje motyw hosta.",
+    "echarts_chartTheme_auto": "Auto (motyw hosta)",
+    "echarts_chartTheme_light": "Jasny motyw",
+    "echarts_chartTheme_dark": "Ciemny motyw",
+    "echarts_chartTheme_blue": "Niebieski motyw",
+    "echarts_directRender": "Bez iframe (eksperymentalnie)",
+    "echarts_directRender_help": "Rysuje wykres w widżecie zamiast w iframe: używa połączenia, które strona już ma, zamiast otwierać osobne dla każdego kafelka, i przejmuje motyw strony. Przy pierwszym użyciu wczytuje około 1,5 MB kodu wykresów."
+}

@@ -1,1 +1,15 @@
-{}
+{
+    "EchartsViewer": "Графік E-Charts",
+    "echarts_presetId": "Пресет E-Charts",
+    "echarts_presetId_help": "Збережений пресет графіка (echarts.<instance>.<name>) для показу.",
+    "echarts_noLoader": "Приховати індикатор завантаження",
+    "echarts_transparentBackground": "Прозорий фон",
+    "echarts_chartTheme": "Тема графіка",
+    "echarts_chartTheme_help": "Перевизначає тему графіка. «Авто» бере тему хоста.",
+    "echarts_chartTheme_auto": "Авто (тема хоста)",
+    "echarts_chartTheme_light": "Світла тема",
+    "echarts_chartTheme_dark": "Темна тема",
+    "echarts_chartTheme_blue": "Синя тема",
+    "echarts_directRender": "Без iframe (експериментально)",
+    "echarts_directRender_help": "Малює графік у віджеті замість iframe: використовує наявне з’єднання сторінки замість окремого для кожної плитки й бере тему сторінки. Під час першого використання завантажує близько 1,5 МБ коду графіків."
+}

@@ -1,1 +1,15 @@
-{}
+{
+    "EchartsViewer": "Gráfico de E-Charts",
+    "echarts_presetId": "Preset de E-Charts",
+    "echarts_presetId_help": "Un preset de gráfico guardado (echarts.<instance>.<name>) que se muestra.",
+    "echarts_noLoader": "Ocultar indicador de carga",
+    "echarts_transparentBackground": "Fondo transparente",
+    "echarts_chartTheme": "Tema del gráfico",
+    "echarts_chartTheme_help": "Sustituye el tema del gráfico. 'Auto' usa el tema del host.",
+    "echarts_chartTheme_auto": "Auto (tema del host)",
+    "echarts_chartTheme_light": "Tema claro",
+    "echarts_chartTheme_dark": "Tema oscuro",
+    "echarts_chartTheme_blue": "Tema azul",
+    "echarts_directRender": "Sin iframe (experimental)",
+    "echarts_directRender_help": "Dibuja el gráfico en el widget en lugar de en un iframe: usa la conexión que la página ya tiene en lugar de abrir una por mosaico, y adopta el tema de la página. La primera vez que se usa, carga unos 1,5 MB de código de gráficos."
+}
