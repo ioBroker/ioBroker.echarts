@@ -1,11 +1,11 @@
 {
-  "Back to editor": "Torniamo all'editore",
-  "Change size": "Cambia taglia",
-  "Copy URL to clipboard": "Copia l'URL negli appunti",
-  "Refresh snapshots": "Aggiorna le istantanee",
+  "Back to editor": "Torna all'editor",
+  "Change size": "Cambia dimensione",
+  "Copy URL to clipboard": "Copia URL negli appunti",
+  "Refresh snapshots": "Aggiorna istantanee",
   "URL copied to clipboard": "URL copiato negli appunti",
-  "back": "Indietro",
-  "but instance is offline": "ma l'istanza è offline",
-  "root": "cartella root",
-  "Echarts viewer": "E-Charts viewer"
+  "back": "indietro",
+  "but instance is offline": "ma l'istanza non è attiva",
+  "root": "Cartella radice",
+  "Echarts viewer": "Visualizzatore E-Charts"
 }

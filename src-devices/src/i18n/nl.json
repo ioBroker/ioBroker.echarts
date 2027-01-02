@@ -1,1 +1,15 @@
-{}
+{
+    "EchartsViewer": "E-Charts-grafiek",
+    "echarts_presetId": "E-Charts-preset",
+    "echarts_presetId_help": "Een opgeslagen grafiekpreset (echarts.<instance>.<name>) die wordt weergegeven.",
+    "echarts_noLoader": "Laadindicator verbergen",
+    "echarts_transparentBackground": "Transparante achtergrond",
+    "echarts_chartTheme": "Grafiekthema",
+    "echarts_chartTheme_help": "Overschrijft het thema van de grafiek. 'Auto' neemt het thema van de host over.",
+    "echarts_chartTheme_auto": "Auto (thema van de host)",
+    "echarts_chartTheme_light": "Licht thema",
+    "echarts_chartTheme_dark": "Donker thema",
+    "echarts_chartTheme_blue": "Blauw thema",
+    "echarts_directRender": "Zonder iframe (experimenteel)",
+    "echarts_directRender_help": "Tekent de grafiek in de widget in plaats van in een iframe: de grafiek gebruikt de verbinding die de pagina al heeft in plaats van per tegel een eigen verbinding te openen, en neemt het thema van de pagina over. Laadt bij het eerste gebruik ongeveer 1,5 MB grafiekcode."
+}

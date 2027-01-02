@@ -1,11 +1,11 @@
 {
   "Back to editor": "Назад до редактора",
   "Change size": "Змінити розмір",
-  "Copy URL to clipboard": "Копіювати URL-адресу в буфер обміну",
+  "Copy URL to clipboard": "Копіювати URL у буфер обміну",
   "Refresh snapshots": "Оновити знімки",
-  "URL copied to clipboard": "URL-адресу скопійовано в буфер обміну",
+  "URL copied to clipboard": "URL скопійовано в буфер обміну",
   "back": "назад",
-  "but instance is offline": "але примірник офлайн",
-  "root": "коренева папка",
-  "Echarts viewer": "E-Charts viewer"
+  "but instance is offline": "але екземпляр неактивний",
+  "root": "Коренева папка",
+  "Echarts viewer": "Переглядач E-Charts"
 }

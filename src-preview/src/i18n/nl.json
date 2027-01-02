@@ -1,11 +1,11 @@
 {
-  "Back to editor": "Terug naar de redactie",
-  "Change size": "Wijzig de maat",
-  "Copy URL to clipboard": "Kopieer de URL naar het klembord",
+  "Back to editor": "Terug naar de editor",
+  "Change size": "Grootte wijzigen",
+  "Copy URL to clipboard": "URL naar klembord kopiëren",
   "Refresh snapshots": "Momentopnamen vernieuwen",
-  "URL copied to clipboard": "URL gekopieerd naar klembord",
-  "back": "rug",
-  "but instance is offline": "maar het exemplaar is offline",
-  "root": "hoofdmap",
-  "Echarts viewer": "E-Charts viewer"
+  "URL copied to clipboard": "URL naar klembord gekopieerd",
+  "back": "terug",
+  "but instance is offline": "maar de instantie is niet actief",
+  "root": "Hoofdmap",
+  "Echarts viewer": "E-Charts-weergave"
 }
