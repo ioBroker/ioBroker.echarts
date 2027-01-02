@@ -140,6 +140,18 @@ You cannot define start and start in echarts settings. The start and end will be
 Aggregation is not possible either. All manipulations must be done by writing of the JSON data.
 The chart will be automatically updated every time the value changes.
 
+#### Forecasts
+
+States with the role `json.forecast` contain a forecast in the common format of ioBroker, e.g. the temperature of the next
+days or the expected PV power. Select `JSON` as the source and then the state. Nothing has to be converted:
+
+- The unit is taken from the forecast.
+- A line has its point in the middle of every interval, steps and bars begin with the interval. Gaps stay gaps.
+- The legend and the charts with one value per line show the value that applies now.
+
+Together with a line of logged values, the chart shows the past and the future on the same time axis. For bars, choose
+bars that are at least as wide as the intervals of the forecast.
+
 ### Server side rendering
 
 You can render the presets on the server and get it as base64 URL or save it on disk on in ioBroker DB:
@@ -219,8 +231,17 @@ You can debug view charts locally with:
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) The source `JSON` can show forecasts in the common format of ioBroker (role `json.forecast`)
+* (@GermanBluefox) Fixed: a JSON source with other names than `ts` and `val` disappeared from the chart when its state was updated
 * (@Apollon77) Revised all texts and the translations
 * (@GermanBluefox) Fixed: the conversion formula of a line was not applied in the chart modes that show the current value (#1369)
+* (@GermanBluefox) Fixed: the folders of the presets had no objects, which the health check of admin reported (#1368)
+* (@GermanBluefox) Fixed: the positions "left colored" and "right colored" of the Y-axis had no effect for bars (#1367)
+* (@GermanBluefox) Fixed: a marking without an own color broke the chart if its line was drawn as bars
+* (@GermanBluefox) Fixed: the sum over the stack was written into the bars if the last bar was negative (#1272)
+* (@GermanBluefox) "No values in future" can be used for bars too (#1063)
+* (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
+* (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
 
 ### 6.6.6 (2026-12-19)
 * (@krobipd) A new actual value in the legend redraws only the legend instead of building the whole chart again, so charts with actual values in the legend need much less CPU
@@ -240,9 +261,11 @@ You can debug view charts locally with:
 ### 6.6.2 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 6.6.1, which was not published
 
+[Older changelogs can be found there](CHANGELOG_OLD.md)
+
 ## License
 
-ioBroker.echarts is available under the Apache License V2.
+ioBroker.echarts is available under the Apache License V2, see [LICENSE](LICENSE).
 
 Copyright (c) 2019-2027 @GermanBluefox <dogafox@gmail.com>
 

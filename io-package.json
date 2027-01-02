@@ -42,19 +42,6 @@
         "uk": "Містить зміни версії 6.6.3, яку не було опубліковано",
         "zh-cn": "包含未发布的 6.6.3 版本的更改"
       },
-      "6.6.3": {
-        "en": "Sentry no longer sends a session on every page load (only errors are reported)",
-        "de": "Sentry sendet nicht mehr bei jedem Seitenaufruf eine Sitzung (gemeldet werden nur Fehler)",
-        "ru": "Sentry больше не отправляет сеанс при каждой загрузке страницы (сообщается только об ошибках)",
-        "pt": "O Sentry não envia mais uma sessão a cada carregamento de página (apenas erros são relatados)",
-        "nl": "Sentry verstuurt niet langer een sessie bij elke pagina die wordt geladen (er worden alleen fouten gemeld)",
-        "fr": "Sentry n'envoie plus de session à chaque chargement de page (seules les erreurs sont signalées)",
-        "it": "Sentry non invia più una sessione a ogni caricamento della pagina (vengono segnalati solo gli errori)",
-        "es": "Sentry ya no envía una sesión cada vez que se carga la página (solo informa de errores)",
-        "pl": "Sentry nie wysyła już sesji przy każdym ładowaniu strony (zgłaszane są tylko błędy)",
-        "uk": "Sentry більше не надсилає сеанс під час кожного завантаження сторінки (повідомляється лише про помилки)",
-        "zh-cn": "Sentry 不再在每次加载页面时发送会话（仅报告错误）"
-      },
       "6.6.2": {
         "en": "Contains the changes of 6.6.1, which was not published",
         "de": "Enthält die Änderungen der Version 6.6.1, die nicht veröffentlicht wurde",
@@ -67,19 +54,6 @@
         "pl": "Zawiera zmiany z wersji 6.6.1, która nie została opublikowana",
         "uk": "Містить зміни версії 6.6.1, яку не було опубліковано",
         "zh-cn": "包含未发布的 6.6.1 版本的更改"
-      },
-      "6.6.1": {
-        "en": "Live update does not start a new read while the previous one is still running (#1325)\nadmin shows where the charts use states (message `getStateUsages`)",
-        "de": "Die Live-Aktualisierung startet kein neues Lesen, solange das vorherige noch läuft (#1325)\nAdmin zeigt, wo die Diagramme Zustände verwenden (Nachricht `getStateUsages`)",
-        "ru": "Обновление в реальном времени не запускает новое чтение, пока предыдущее ещё выполняется (#1325)\nAdmin показывает, где диаграммы используют состояния (сообщение `getStateUsages`)",
-        "pt": "A atualização ao vivo não inicia uma nova leitura enquanto a anterior ainda está em andamento (#1325)\nO admin mostra onde os gráficos usam estados (mensagem `getStateUsages`)",
-        "nl": "De live-update start geen nieuwe leesactie zolang de vorige nog loopt (#1325)\nAdmin toont waar de grafieken toestanden gebruiken (bericht `getStateUsages`)",
-        "fr": "La mise à jour en direct ne lance pas de nouvelle lecture tant que la précédente est en cours (#1325)\nAdmin indique où les graphiques utilisent des états (message `getStateUsages`)",
-        "it": "L'aggiornamento in tempo reale non avvia una nuova lettura finché la precedente è ancora in corso (#1325)\nAdmin mostra dove i grafici usano gli stati (messaggio `getStateUsages`)",
-        "es": "La actualización en vivo no inicia una nueva lectura mientras la anterior sigue en curso (#1325)\nAdmin muestra dónde usan estados los gráficos (mensaje `getStateUsages`)",
-        "pl": "Aktualizacja na żywo nie rozpoczyna nowego odczytu, dopóki poprzedni jeszcze trwa (#1325)\nAdmin pokazuje, gdzie wykresy używają stanów (komunikat `getStateUsages`)",
-        "uk": "Оновлення в реальному часі не запускає нове читання, поки попереднє ще триває (#1325)\nAdmin показує, де діаграми використовують стани (повідомлення `getStateUsages`)",
-        "zh-cn": "当上一次读取仍在进行时，实时更新不会开始新的读取 (#1325)\nAdmin 显示图表在何处使用状态（消息 `getStateUsages`）"
       },
       "6.6.0": {
         "en": "The answer of `send` also carries `contentType` and, with `fileName`, `file` (the fields for pictures of the shared catalog of ioBroker.assistant); `data` stays a data URL\nThe preset editor has a switch \"Auto preview\" and a button \"Update preview\": with the switch off, the preview is updated only by the button; with the switch on, the preview waits briefly after a change so fast changes cause only one reload (#1323)",

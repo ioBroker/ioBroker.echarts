@@ -176,6 +176,8 @@ describe('getStateUsages: the message', () => {
             on(event, handler) {
                 this.handlers[event] = handler;
             }
+            setTimeout() {}
+            clearTimeout() {}
         }
         require.cache[corePath] = { id: corePath, filename: corePath, loaded: true, exports: { Adapter } };
         try {

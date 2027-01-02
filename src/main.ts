@@ -26,7 +26,7 @@ import 'moment/locale/ru';
 import 'moment/locale/zh-cn';
 import 'moment/locale/de';
 
-import { type EChartsType, init as echartsInit } from 'echarts';
+import { type EChartsType, init as echartsInit, setPlatformAPI } from 'echarts';
 import type { Canvas, JpegConfig, PdfConfig, PngConfig } from 'canvas';
 import { type JSDOM } from 'jsdom';
 
@@ -38,6 +38,7 @@ import ChartOption from './lib/ChartOption';
 import { getSocket } from './lib/socketSimulator';
 import { COMMANDS, HELP } from './lib/help';
 import { pictureAnswer } from './lib/picture';
+import { planPresetFolders } from './lib/presetFolders';
 import {
     collectChartUsages,
     filterStateUsages,
@@ -52,6 +53,13 @@ import {
 // undefined = not yet attempted, null = attempted but failed, value = loaded successfully
 let createCanvas: ((width: number, height: number, type?: 'pdf' | 'svg') => Canvas) | null | undefined;
 let CanvasClass: typeof Canvas | null | undefined;
+
+// echarts measures the texts with a canvas of the `document`. Since version 31 jsdom supports only the module
+// `@napi-rs/canvas` and complains about every measurement without it, so echarts gets the module `canvas` directly.
+// Without the module echarts estimates the width.
+setPlatformAPI({
+    createCanvas: () => (createCanvas ? createCanvas(1, 1) : null) as unknown as HTMLCanvasElement,
+});
 let JsDomClass: typeof JSDOM | null | undefined;
 
 /** Only what is needed to measure a text, so the missing types of the optional `canvas` do not matter */
@@ -127,6 +135,7 @@ class EchartsAdapter extends Adapter {
     private presetGeneration = 0;
     /** The objects of this instance are subscribed: only then the presets may be kept */
     private presetsWatched = false;
+    private foldersTimer: ioBroker.Timeout | undefined;
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -158,8 +167,31 @@ class EchartsAdapter extends Adapter {
                 this.presetGeneration++;
                 this.presetObjects = null;
                 this.stateUsages.clear();
+                // the editor moves the presets of a renamed folder one by one, so wait until it is done
+                this.clearTimeout(this.foldersTimer);
+                this.foldersTimer = this.setTimeout(() => this.syncPresetFolders(), 3000);
             }
         });
+    }
+
+    /** Every folder of the presets gets an object, and the ones created here are deleted with their last preset */
+    async syncPresetFolders(): Promise<void> {
+        try {
+            const { presets, folders } = await this.readPresetObjects();
+            const { create, remove } = planPresetFolders(presets, folders, this.namespace);
+            for (const id of create) {
+                await this.setForeignObjectNotExistsAsync(id, {
+                    type: 'folder',
+                    common: { name: id.split('.').pop() },
+                    native: { presetFolder: true },
+                });
+            }
+            for (const id of remove) {
+                await this.delForeignObjectAsync(id);
+            }
+        } catch (e) {
+            this.log.warn(`Cannot update the folders of the presets: ${e}`);
+        }
     }
 
     /** Reads the presets (objects of type chart) and the folder objects of this instance */
@@ -290,8 +322,7 @@ class EchartsAdapter extends Adapter {
                     );
                     const { window } = new JsDomClass();
 
-                    // @ts-expect-error must be so
-                    global.window = window;
+                    global.window = window as unknown as Window & typeof globalThis;
                     try {
                         global.navigator = window.navigator;
                     } catch {
@@ -587,6 +618,7 @@ class EchartsAdapter extends Adapter {
         } catch (e) {
             this.log.warn(`Cannot subscribe the presets: ${e}`);
         }
+        await this.syncPresetFolders();
 
         // fix _design/chart
         let designObject: ioBroker.DesignObject | null | undefined = await this.getForeignObjectAsync('_design/chart');

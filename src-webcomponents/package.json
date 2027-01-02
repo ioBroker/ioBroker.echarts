@@ -9,11 +9,11 @@
         "lint": "eslint -c eslint.config.mjs src"
     },
     "devDependencies": {
-        "@iobroker/types": "^7.2.5",
-        "@iobroker/web-components": "^0.8.0",
-        "@types/node": "^26.6.6",
+        "@iobroker/types": "^8.0.5",
+        "@iobroker/web-components": "^0.8.1",
+        "@types/node": "^22.20.8",
         "echarts": "^6.1.0",
         "moment": "^2.31.0",
-        "vite": "^8.3.8"
+        "vite": "^8.4.6"
     }
 }
