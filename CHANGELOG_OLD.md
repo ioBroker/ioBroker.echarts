@@ -1,4 +1,7 @@
 # Older changes
+## 6.6.2 (2026-12-11)
+* (@GermanBluefox) Contains the changes of 6.6.1, which was not published
+
 ## 6.6.1 (2026-12-11)
 * (@GermanBluefox) Live update does not start a new read while the previous one is still running (#1325)
 * (@GermanBluefox) admin shows where the charts use states (message `getStateUsages`)

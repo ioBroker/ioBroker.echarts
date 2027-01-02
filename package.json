@@ -1,6 +1,6 @@
 {
   "name": "iobroker.echarts",
-  "version": "6.6.6",
+  "version": "6.7.0",
   "description": "Build useful charts in ioBroker",
   "author": {
     "name": "bluefox",

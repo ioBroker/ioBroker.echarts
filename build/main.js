@@ -36,6 +36,7 @@ const ChartOption_1 = __importDefault(require("./lib/ChartOption"));
 const socketSimulator_1 = require("./lib/socketSimulator");
 const help_1 = require("./lib/help");
 const picture_1 = require("./lib/picture");
+const presetFolders_1 = require("./lib/presetFolders");
 const stateUsages_1 = require("./lib/stateUsages");
 // let echartsInit:
 //     | ((canvas: HTMLElement | null, theme?: string | object | null, opts?: EChartsInitOpts) => EChartsType)
@@ -43,6 +44,12 @@ const stateUsages_1 = require("./lib/stateUsages");
 // undefined = not yet attempted, null = attempted but failed, value = loaded successfully
 let createCanvas;
 let CanvasClass;
+// echarts measures the texts with a canvas of the `document`. Since version 31 jsdom supports only the module
+// `@napi-rs/canvas` and complains about every measurement without it, so echarts gets the module `canvas` directly.
+// Without the module echarts estimates the width.
+(0, echarts_1.setPlatformAPI)({
+    createCanvas: () => (createCanvas ? createCanvas(1, 1) : null),
+});
 let JsDomClass;
 // undefined = not yet attempted, null = attempted but failed
 let measureContext;
@@ -110,6 +117,7 @@ class EchartsAdapter extends adapter_core_1.Adapter {
     presetGeneration = 0;
     /** The objects of this instance are subscribed: only then the presets may be kept */
     presetsWatched = false;
+    foldersTimer;
     constructor(options = {}) {
         super({
             ...options,
@@ -140,8 +148,31 @@ class EchartsAdapter extends adapter_core_1.Adapter {
                 this.presetGeneration++;
                 this.presetObjects = null;
                 this.stateUsages.clear();
+                // the editor moves the presets of a renamed folder one by one, so wait until it is done
+                this.clearTimeout(this.foldersTimer);
+                this.foldersTimer = this.setTimeout(() => this.syncPresetFolders(), 3000);
             }
         });
+    }
+    /** Every folder of the presets gets an object, and the ones created here are deleted with their last preset */
+    async syncPresetFolders() {
+        try {
+            const { presets, folders } = await this.readPresetObjects();
+            const { create, remove } = (0, presetFolders_1.planPresetFolders)(presets, folders, this.namespace);
+            for (const id of create) {
+                await this.setForeignObjectNotExistsAsync(id, {
+                    type: 'folder',
+                    common: { name: id.split('.').pop() },
+                    native: { presetFolder: true },
+                });
+            }
+            for (const id of remove) {
+                await this.delForeignObjectAsync(id);
+            }
+        }
+        catch (e) {
+            this.log.warn(`Cannot update the folders of the presets: ${e}`);
+        }
     }
     /** Reads the presets (objects of type chart) and the folder objects of this instance */
     async readPresetObjects() {
@@ -246,7 +277,6 @@ class EchartsAdapter extends adapter_core_1.Adapter {
                 // The actual values must be given to the legend, else `legActual` shows no value
                 const option = chartOption.getOption(seriesData, chartData.getConfig(), actualValues, barCategories);
                 const { window } = new JsDomClass();
-                // @ts-expect-error must be so
                 global.window = window;
                 try {
                     global.navigator = window.navigator;
@@ -503,6 +533,7 @@ class EchartsAdapter extends adapter_core_1.Adapter {
         catch (e) {
             this.log.warn(`Cannot subscribe the presets: ${e}`);
         }
+        await this.syncPresetFolders();
         // fix _design/chart
         let designObject = await this.getForeignObjectAsync('_design/chart');
         const _obj = JSON.parse((0, node_fs_1.readFileSync)(`${__dirname}/../io-package.json`).toString('utf8')).objects.find((ob) => ob._id === '_design/chart');

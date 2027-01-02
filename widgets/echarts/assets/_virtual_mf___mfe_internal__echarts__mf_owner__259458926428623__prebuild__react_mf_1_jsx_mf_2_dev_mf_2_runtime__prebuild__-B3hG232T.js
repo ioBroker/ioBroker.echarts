@@ -1,0 +1,1 @@
+import{o,t}from"./rolldown-runtime-tkvu1Uhr.js";var n=t((o=>{o.Fragment=Symbol.for(`react.fragment`),o.jsxDEV=void 0})),r=o(t(((o,t)=>{t.exports=n()}))()),i=Reflect.get(r,`default`)??r,a=i.Fragment,e=i.jsxDEV;export{a as Fragment,i as default,e as jsxDEV};

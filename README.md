@@ -230,7 +230,7 @@ You can debug view charts locally with:
   -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 6.7.0 (2027-01-02)
 * (@GermanBluefox) The source `JSON` can show forecasts in the common format of ioBroker (role `json.forecast`)
 * (@GermanBluefox) Fixed: a JSON source with other names than `ts` and `val` disappeared from the chart when its state was updated
 * (@Apollon77) Revised all texts and the translations
@@ -257,9 +257,6 @@ You can debug view charts locally with:
 
 ### 6.6.3 (2026-12-11)
 * (@GermanBluefox) Sentry no longer sends a session on every page load (only errors are reported)
-
-### 6.6.2 (2026-12-11)
-* (@GermanBluefox) Contains the changes of 6.6.1, which was not published
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

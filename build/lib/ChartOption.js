@@ -260,6 +260,8 @@ const NEAREST_LINE_TOLERANCE = 1;
 exports.STEP_BUTTON_WIDTH = 20;
 /** Prefix of the id and the name of the series that only carries the sum of a stack */
 const SUM_SERIES_ID = 'barSum';
+/** Height of the invisible segment that carries the sum: only its sign matters, it must not be seen */
+const SUM_SEGMENT = 1e-9;
 class ChartOption {
     moment;
     calcTextWidth;
@@ -607,6 +609,11 @@ class ChartOption {
      * the end of the stack therefore carries it: its `top` is the top of everything below it. The
      * series is appended behind all lines, so it is stacked last and every index that points into
      * `config.l` keeps pointing at the same series.
+     *
+     * echarts piles positive and negative values separately, and a zero lands on the pile of the last
+     * bar. If that bar is negative, the sum would be written into the bars. So with negative values the
+     * segment gets a sign: it belongs on top of the positive pile, or, if there is none, below the
+     * negative one.
      */
     getSumSeries(data, stacked) {
         if (!this.config.barSum || !stacked || this.isBarPerLine()) {
@@ -632,16 +639,22 @@ class ChartOption {
             const lines = stacks[yAxisIndex];
             const length = lines.reduce((max, i) => Math.max(max, data[i]?.length || 0), 0);
             const sums = [];
+            const signs = [];
             for (let category = 0; category < length; category++) {
                 let sum = null;
+                let positive = false;
+                let negative = false;
                 for (const i of lines) {
                     const value = data[i]?.[category];
                     // A gap in one of the lines must not turn the whole sum into a zero
                     if (typeof value === 'number' && Number.isFinite(value)) {
                         sum = (sum || 0) + value;
+                        positive ||= value > 0;
+                        negative ||= value < 0;
                     }
                 }
                 sums.push(sum);
+                signs.push(!negative ? 0 : positive ? 1 : -1);
             }
             return {
                 id: `${SUM_SERIES_ID}${yAxisIndex}`,
@@ -654,7 +667,14 @@ class ChartOption {
                 silent: true,
                 animation: false,
                 // Nothing to see, the segment is only the anchor of the label
-                data: sums.map(sum => (sum === null ? null : 0)),
+                data: sums.map((sum, category) => {
+                    if (sum === null) {
+                        return null;
+                    }
+                    return signs[category] === -1
+                        ? { value: -SUM_SEGMENT, label: { position: 'bottom', offset: [0, 0] } }
+                        : signs[category] * SUM_SEGMENT;
+                }),
                 itemStyle: { color: 'transparent', borderWidth: 0 },
                 label: {
                     show: true,
@@ -916,7 +936,7 @@ class ChartOption {
         };
         return [xAxis];
     }
-    getYAxis(series) {
+    getYAxis() {
         return this.config.l.map((oneLine, chartIndex) => {
             if (!oneLine || (oneLine.commonYAxis !== '' && oneLine.commonYAxis !== undefined)) {
                 return {};
@@ -1001,7 +1021,8 @@ class ChartOption {
             }
             let color = oneLine.yaxe === 'off' ? 'rgba(0,0,0,0)' : this.config.grid_color || undefined;
             if (oneLine.yaxe === 'leftColor' || oneLine.yaxe === 'rightColor') {
-                color = series[chartIndex]?.itemStyle?.color;
+                // not from the series: bars have no `itemStyle`, and with two colors no color at all
+                color = this.chart.seriesColors[chartIndex];
             }
             // yAxisOffset shifts the Y-axis label strip left or right so multiple
             // axes on the same side don't overlap each other.
@@ -1071,6 +1092,8 @@ class ChartOption {
                 console.error('Mark line has no chart line');
                 return;
             }
+            // not from the series: bars have no `itemStyle`
+            const markColor = this.chart.seriesColors[Number(oneMark.lineId)];
             if (isLowerNumber && isUpperNumber) {
                 // area
                 series.markArea = series.markArea || {
@@ -1082,7 +1105,7 @@ class ChartOption {
                         // No `name` here on purpose: echarts would draw it a second time in the middle
                         // of the area, in its own default color. The text belongs to the border line.
                         itemStyle: {
-                            color: oneMark.color || series.itemStyle.color,
+                            color: oneMark.color || markColor,
                             borderWidth: 0,
                             opacity: parseFloat(oneMark.fill) || 0,
                         },
@@ -1116,7 +1139,7 @@ class ChartOption {
                         yAxis: limitFloat,
                         name: oneMark.text,
                         lineStyle: {
-                            color: oneMark.color || series.itemStyle.color,
+                            color: oneMark.color || markColor,
                             width: parseFloat(oneMark.ol) || 1,
                             shadowBlur: parseFloat(oneMark.os)
                                 ? parseFloat(oneMark.os) + 1
@@ -2241,7 +2264,7 @@ class ChartOption {
         this.config.y_labels_size = parseInt(this.config.y_labels_size, 10) || 12;
         this.config.x_labels_size = parseInt(this.config.x_labels_size, 10) || 12;
         this.config.legFontSize = parseInt(this.config.legFontSize, 10) || 12;
-        const yAxis = this.getYAxis(series);
+        const yAxis = this.getYAxis();
         const xAxis = this.getXAxis(categories);
         const tooltip = !this.compact && this.config.hoverDetail
             ? {

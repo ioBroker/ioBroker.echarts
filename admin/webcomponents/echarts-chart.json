@@ -16,17 +16,17 @@
         "zh-cn": "E-Charts"
     },
     "description": {
-        "en": "Shows an ECharts preset or the history of a single state as an interactive chart.",
-        "de": "Zeigt ein ECharts-Preset oder den Verlauf eines einzelnen Datenpunkts als interaktives Diagramm.",
-        "ru": "Показывает пресет ECharts или историю одного состояния в виде интерактивной диаграммы.",
-        "pt": "Mostra uma predefinição do ECharts ou o histórico de um único estado como gráfico interativo.",
-        "nl": "Toont een ECharts-voorinstelling of de geschiedenis van één status als interactieve grafiek.",
-        "fr": "Affiche un préréglage ECharts ou l'historique d'un seul état sous forme de graphique interactif.",
-        "it": "Mostra una preimpostazione ECharts o la cronologia di un singolo stato come grafico interattivo.",
-        "es": "Muestra un preajuste de ECharts o el historial de un único estado como gráfico interactivo.",
-        "pl": "Pokazuje preset ECharts lub historię pojedynczego stanu jako interaktywny wykres.",
-        "uk": "Показує пресет ECharts або історію одного стану у вигляді інтерактивної діаграми.",
-        "zh-cn": "以交互式图表显示 ECharts 预设或单个状态的历史数据。"
+        "en": "Shows an E-Charts preset or the history of a single state as an interactive chart.",
+        "de": "Zeigt ein E-Charts-Preset oder den Verlauf eines einzelnen Zustands als interaktives Diagramm.",
+        "ru": "Показывает пресет E-Charts или историю одного состояния в виде интерактивного графика.",
+        "pt": "Mostra uma predefinição do E-Charts ou o histórico de um único estado como gráfico interativo.",
+        "nl": "Toont een E-Charts-preset of de geschiedenis van één toestand als interactieve grafiek.",
+        "fr": "Affiche un préréglage E-Charts ou l'historique d'un seul état sous forme de graphique interactif.",
+        "it": "Mostra un preset E-Charts o la cronologia di un singolo stato come grafico interattivo.",
+        "es": "Muestra un preset de E-Charts o el historial de un único estado como gráfico interactivo.",
+        "pl": "Pokazuje preset E-Charts lub historię pojedynczego stanu jako interaktywny wykres.",
+        "uk": "Показує пресет E-Charts або історію окремого стану як інтерактивний графік.",
+        "zh-cn": "以交互式图表显示 E-Charts 预设或单个状态的历史记录。"
     },
     "icon": "../echarts.svg",
     "module": "echarts-chart.js",
@@ -44,26 +44,26 @@
                     "de": "E-Charts-Preset",
                     "ru": "Пресет E-Charts",
                     "pt": "Predefinição do E-Charts",
-                    "nl": "E-Charts-voorinstelling",
+                    "nl": "E-Charts-preset",
                     "fr": "Préréglage E-Charts",
-                    "it": "Preimpostazione E-Charts",
-                    "es": "Preajuste de E-Charts",
+                    "it": "Preset E-Charts",
+                    "es": "Preset de E-Charts",
                     "pl": "Preset E-Charts",
                     "uk": "Пресет E-Charts",
                     "zh-cn": "E-Charts 预设"
                 },
                 "help": {
-                    "en": "A chart saved in the E-Charts tab: echarts.0.<name>",
-                    "de": "Ein im Tab E-Charts gespeichertes Diagramm: echarts.0.<Name>",
-                    "ru": "Диаграмма, сохранённая на вкладке E-Charts: echarts.0.<имя>",
-                    "pt": "Um gráfico guardado no separador E-Charts: echarts.0.<nome>",
-                    "nl": "Een grafiek die op het tabblad E-Charts is opgeslagen: echarts.0.<naam>",
-                    "fr": "Un graphique enregistré dans l'onglet E-Charts : echarts.0.<nom>",
-                    "it": "Un grafico salvato nella scheda E-Charts: echarts.0.<nome>",
-                    "es": "Un gráfico guardado en la pestaña E-Charts: echarts.0.<nombre>",
-                    "pl": "Wykres zapisany na karcie E-Charts: echarts.0.<nazwa>",
-                    "uk": "Діаграма, збережена на вкладці E-Charts: echarts.0.<назва>",
-                    "zh-cn": "在 E-Charts 选项卡中保存的图表：echarts.0.<名称>"
+                    "en": "A chart saved in the \"Charts\" tab: echarts.0.<name>",
+                    "de": "Ein im Tab „Diagramme“ gespeichertes Diagramm: echarts.0.<name>",
+                    "ru": "График, сохранённый на вкладке «Графики»: echarts.0.<name>",
+                    "pt": "Um gráfico salvo na aba \"Gráficos\": echarts.0.<name>",
+                    "nl": "Een grafiek die in het tabblad \"Grafieken\" is opgeslagen: echarts.0.<name>",
+                    "fr": "Un graphique enregistré dans l'onglet « Graphiques » : echarts.0.<name>",
+                    "it": "Un grafico salvato nella scheda \"Grafici\": echarts.0.<name>",
+                    "es": "Un gráfico guardado en la pestaña \"Gráficos\": echarts.0.<name>",
+                    "pl": "Wykres zapisany na karcie „Wykresy”: echarts.0.<name>",
+                    "uk": "Графік, збережений на вкладці «Графіки»: echarts.0.<name>",
+                    "zh-cn": "在“图表”选项卡中保存的图表：echarts.0.<name>"
                 },
                 "types": "chart",
                 "root": "echarts.0"
@@ -72,10 +72,10 @@
                 "type": "objectId",
                 "label": {
                     "en": "State with history",
-                    "de": "Datenpunkt mit Verlauf",
+                    "de": "Zustand mit Verlauf",
                     "ru": "Состояние с историей",
                     "pt": "Estado com histórico",
-                    "nl": "Status met geschiedenis",
+                    "nl": "Toestand met geschiedenis",
                     "fr": "État avec historique",
                     "it": "Stato con cronologia",
                     "es": "Estado con historial",
@@ -85,16 +85,16 @@
                 },
                 "help": {
                     "en": "Instead of a preset: the recorded values of this state, from the history adapter that records it",
-                    "de": "Statt eines Presets: die aufgezeichneten Werte dieses Datenpunkts, aus dem History-Adapter, der ihn aufzeichnet",
-                    "ru": "Вместо пресета: записанные значения этого состояния из адаптера истории, который их записывает",
-                    "pt": "Em vez de uma predefinição: os valores registados deste estado, do adaptador de histórico que o regista",
-                    "nl": "In plaats van een voorinstelling: de opgeslagen waarden van deze status, uit de geschiedenisadapter die ze opslaat",
+                    "de": "Statt eines Presets: die aufgezeichneten Werte dieses Zustands, aus dem Verlaufs-Adapter, der ihn aufzeichnet",
+                    "ru": "Вместо пресета: записанные значения этого состояния из адаптера истории, который его записывает",
+                    "pt": "Em vez de uma predefinição: os valores registrados deste estado, do adaptador de histórico que o registra",
+                    "nl": "In plaats van een preset: de vastgelegde waarden van deze toestand, uit de History-adapter die deze vastlegt",
                     "fr": "Au lieu d'un préréglage : les valeurs enregistrées de cet état, issues de l'adaptateur d'historique qui l'enregistre",
-                    "it": "Invece di una preimpostazione: i valori registrati di questo stato, dall'adattatore di cronologia che lo registra",
-                    "es": "En lugar de un preajuste: los valores registrados de este estado, del adaptador de historial que lo registra",
-                    "pl": "Zamiast presetu: zapisane wartości tego stanu z adaptera historii, który go rejestruje",
-                    "uk": "Замість пресету: записані значення цього стану з адаптера історії, який його записує",
-                    "zh-cn": "代替预设：显示此状态的记录值，来自记录它的历史适配器"
+                    "it": "Invece di un preset: i valori registrati di questo stato, dall'adattatore di cronologia che lo registra",
+                    "es": "En lugar de un preset: los valores registrados de este estado, del adaptador de historial que lo registra",
+                    "pl": "Zamiast presetu: zarejestrowane wartości tego stanu z adaptera historii, który go rejestruje",
+                    "uk": "Замість пресета: записані значення цього стану з адаптера історії, який його записує",
+                    "zh-cn": "代替预设：此状态的记录值，来自记录它的历史记录适配器"
                 },
                 "hidden": "!!data.preset"
             },
@@ -103,14 +103,14 @@
                 "label": {
                     "en": "Title",
                     "de": "Titel",
-                    "ru": "Заголовок",
+                    "ru": "Название",
                     "pt": "Título",
                     "nl": "Titel",
                     "fr": "Titre",
                     "it": "Titolo",
                     "es": "Título",
                     "pl": "Tytuł",
-                    "uk": "Заголовок",
+                    "uk": "Назва",
                     "zh-cn": "标题"
                 }
             },
@@ -119,27 +119,27 @@
                 "label": {
                     "en": "Time range selector",
                     "de": "Zeitraumauswahl",
-                    "ru": "Выбор периода времени",
-                    "pt": "Seletor de intervalo de tempo",
-                    "nl": "Tijdsbereikkiezer",
+                    "ru": "Выбор периода",
+                    "pt": "Seletor de período",
+                    "nl": "Periodekeuze",
                     "fr": "Sélecteur de période",
-                    "it": "Selettore dell'intervallo di tempo",
-                    "es": "Selector de intervalo de tiempo",
+                    "it": "Selettore del periodo",
+                    "es": "Selector de periodo",
                     "pl": "Wybór zakresu czasu",
-                    "uk": "Вибір часового діапазону",
+                    "uk": "Вибір періоду",
                     "zh-cn": "时间范围选择器"
                 },
                 "help": {
                     "en": "A button in the chart that changes the time range of this chart, also if the preset shows none",
                     "de": "Eine Schaltfläche im Diagramm, die den Zeitraum dieses Diagramms ändert, auch wenn das Preset keine zeigt",
-                    "ru": "Кнопка в диаграмме, меняющая период времени этой диаграммы, даже если пресет её не показывает",
-                    "pt": "Um botão no gráfico que altera o intervalo de tempo deste gráfico, mesmo que a predefinição não mostre nenhum",
-                    "nl": "Een knop in de grafiek die het tijdsbereik van deze grafiek wijzigt, ook als de voorinstelling er geen toont",
+                    "ru": "Кнопка на графике, которая меняет период этого графика, даже если пресет её не показывает",
+                    "pt": "Um botão no gráfico que altera o período deste gráfico, mesmo que a predefinição não mostre nenhum",
+                    "nl": "Een knop in de grafiek die de periode van deze grafiek wijzigt, ook als de preset er geen toont",
                     "fr": "Un bouton dans le graphique qui change la période de ce graphique, même si le préréglage n'en affiche pas",
-                    "it": "Un pulsante nel grafico che cambia l'intervallo di tempo di questo grafico, anche se la preimpostazione non lo mostra",
-                    "es": "Un botón en el gráfico que cambia el intervalo de tiempo de este gráfico, aunque el preajuste no lo muestre",
+                    "it": "Un pulsante nel grafico che cambia il periodo di questo grafico, anche se il preset non ne mostra uno",
+                    "es": "Un botón en el gráfico que cambia el periodo de este gráfico, aunque el preset no muestre ninguno",
                     "pl": "Przycisk na wykresie, który zmienia zakres czasu tego wykresu, także gdy preset go nie pokazuje",
-                    "uk": "Кнопка на діаграмі, що змінює часовий діапазон цієї діаграми, навіть якщо пресет її не показує",
+                    "uk": "Кнопка на графіку, що змінює період цього графіка, навіть якщо пресет її не показує",
                     "zh-cn": "图表中用于更改此图表时间范围的按钮，即使预设未显示该按钮"
                 },
                 "default": false
@@ -149,14 +149,14 @@
                 "label": {
                     "en": "Chart type",
                     "de": "Diagrammtyp",
-                    "ru": "Тип диаграммы",
+                    "ru": "Тип графика",
                     "pt": "Tipo de gráfico",
                     "nl": "Grafiektype",
                     "fr": "Type de graphique",
                     "it": "Tipo di grafico",
                     "es": "Tipo de gráfico",
                     "pl": "Typ wykresu",
-                    "uk": "Тип діаграми",
+                    "uk": "Тип графіка",
                     "zh-cn": "图表类型"
                 },
                 "options": [
@@ -164,14 +164,14 @@
                         "value": "auto",
                         "label": {
                             "en": "Auto",
-                            "de": "Automatisch",
+                            "de": "Auto",
                             "ru": "Авто",
-                            "pt": "Automático",
-                            "nl": "Automatisch",
-                            "fr": "Automatique",
-                            "it": "Automatico",
-                            "es": "Automático",
-                            "pl": "Automatyczny",
+                            "pt": "Auto",
+                            "nl": "Auto",
+                            "fr": "Auto",
+                            "it": "Auto",
+                            "es": "Auto",
+                            "pl": "Auto",
                             "uk": "Авто",
                             "zh-cn": "自动"
                         }
@@ -189,7 +189,7 @@
                             "es": "Línea",
                             "pl": "Linia",
                             "uk": "Лінія",
-                            "zh-cn": "折线"
+                            "zh-cn": "曲线"
                         }
                     },
                     {
@@ -199,13 +199,13 @@
                             "de": "Balken",
                             "ru": "Столбцы",
                             "pt": "Barras",
-                            "nl": "Staven",
+                            "nl": "Staaf",
                             "fr": "Barres",
                             "it": "Barre",
-                            "es": "Barras",
+                            "es": "Barra",
                             "pl": "Słupki",
                             "uk": "Стовпці",
-                            "zh-cn": "柱状"
+                            "zh-cn": "柱状图"
                         }
                     },
                     {
@@ -214,10 +214,10 @@
                             "en": "Scatter plot",
                             "de": "Punktdiagramm",
                             "ru": "Точечная диаграмма",
-                            "pt": "Gráfico de dispersão",
+                            "pt": "Dispersão",
                             "nl": "Spreidingsdiagram",
                             "fr": "Nuage de points",
-                            "it": "Grafico a dispersione",
+                            "it": "Dispersione",
                             "es": "Gráfico de dispersión",
                             "pl": "Wykres punktowy",
                             "uk": "Точкова діаграма",
@@ -231,13 +231,13 @@
                             "de": "Stufen",
                             "ru": "Ступени",
                             "pt": "Degraus",
-                            "nl": "Treden",
+                            "nl": "Stappen",
                             "fr": "Escalier",
                             "it": "Gradini",
                             "es": "Escalones",
                             "pl": "Schodki",
                             "uk": "Сходинки",
-                            "zh-cn": "阶梯"
+                            "zh-cn": "阶梯线"
                         }
                     },
                     {
@@ -247,13 +247,13 @@
                             "de": "Stufen am Anfang",
                             "ru": "Ступени в начале",
                             "pt": "Degraus no início",
-                            "nl": "Treden aan het begin",
+                            "nl": "Stappen aan het begin",
                             "fr": "Escalier au début",
                             "it": "Gradini all'inizio",
                             "es": "Escalones al inicio",
                             "pl": "Schodki na początku",
                             "uk": "Сходинки на початку",
-                            "zh-cn": "起点阶梯"
+                            "zh-cn": "起点阶梯线"
                         }
                     },
                     {
@@ -267,7 +267,7 @@
                             "fr": "Spline",
                             "it": "Spline",
                             "es": "Spline",
-                            "pl": "Splajn",
+                            "pl": "Spline",
                             "uk": "Сплайн",
                             "zh-cn": "平滑曲线"
                         }
@@ -301,7 +301,7 @@
                             "pt": "Mín. e máx.",
                             "nl": "Min. en max.",
                             "fr": "Min. et max.",
-                            "it": "Min. e max.",
+                            "it": "Min e max",
                             "es": "Mín. y máx.",
                             "pl": "Min. i maks.",
                             "uk": "Мін. і макс.",
@@ -359,14 +359,14 @@
                     {
                         "value": "total",
                         "label": {
-                            "en": "Total",
+                            "en": "Sum",
                             "de": "Summe",
                             "ru": "Сумма",
-                            "pt": "Total",
-                            "nl": "Totaal",
-                            "fr": "Total",
-                            "it": "Totale",
-                            "es": "Total",
+                            "pt": "Soma",
+                            "nl": "Som",
+                            "fr": "Somme",
+                            "it": "Somma",
+                            "es": "Suma",
                             "pl": "Suma",
                             "uk": "Сума",
                             "zh-cn": "总和"
@@ -377,12 +377,12 @@
                         "label": {
                             "en": "Raw values",
                             "de": "Rohwerte",
-                            "ru": "Необработанные значения",
+                            "ru": "Исходные значения",
                             "pt": "Valores brutos",
                             "nl": "Ruwe waarden",
                             "fr": "Valeurs brutes",
                             "it": "Valori grezzi",
-                            "es": "Valores sin procesar",
+                            "es": "Valores brutos",
                             "pl": "Surowe wartości",
                             "uk": "Необроблені значення",
                             "zh-cn": "原始值"
@@ -397,11 +397,11 @@
                 "label": {
                     "en": "Live update",
                     "de": "Live-Aktualisierung",
-                    "ru": "Обновление в реальном времени",
+                    "ru": "Автообновление",
                     "pt": "Atualização ao vivo",
-                    "nl": "Live bijwerken",
+                    "nl": "Live-update",
                     "fr": "Mise à jour en direct",
-                    "it": "Aggiornamento in tempo reale",
+                    "it": "Aggiornamento live",
                     "es": "Actualización en vivo",
                     "pl": "Aktualizacja na żywo",
                     "uk": "Оновлення в реальному часі",
@@ -417,11 +417,11 @@
                             "pt": "Desligado",
                             "nl": "Uit",
                             "fr": "Désactivé",
-                            "it": "Disattivato",
+                            "it": "Off",
                             "es": "Desactivado",
                             "pl": "Wył.",
                             "uk": "Вимк.",
-                            "zh-cn": "关闭"
+                            "zh-cn": "关"
                         }
                     },
                     {
@@ -738,11 +738,11 @@
                             "en": "Counts",
                             "de": "Anzahl",
                             "ru": "Количество",
-                            "pt": "Contagem",
+                            "pt": "Quantidade",
                             "nl": "Aantal",
                             "fr": "Nombre",
-                            "it": "Conteggio",
-                            "es": "Recuento",
+                            "it": "Numero di valori",
+                            "es": "Cantidad",
                             "pl": "Liczba",
                             "uk": "Кількість",
                             "zh-cn": "计数"
@@ -775,12 +775,12 @@
                     "de": "Aggregationsspanne",
                     "ru": "Интервал агрегации",
                     "pt": "Intervalo de agregação",
-                    "nl": "Aggregatie-interval",
+                    "nl": "Aggregatiebereik",
                     "fr": "Intervalle d'agrégation",
                     "it": "Intervallo di aggregazione",
                     "es": "Intervalo de agregación",
                     "pl": "Przedział agregacji",
-                    "uk": "Інтервал агрегації",
+                    "uk": "Крок агрегації",
                     "zh-cn": "聚合跨度"
                 },
                 "help": {
@@ -792,7 +792,7 @@
                     "fr": "Nombre de valeurs ou secondes par valeur",
                     "it": "Numero di valori o secondi per valore",
                     "es": "Número de valores o segundos por valor",
-                    "pl": "Liczba wartości lub sekund na wartość",
+                    "pl": "Liczba wartości lub sekundy na wartość",
                     "uk": "Кількість значень або секунд на значення",
                     "zh-cn": "值的数量，或每个值的秒数"
                 },
@@ -805,14 +805,14 @@
                 "label": {
                     "en": "Number of X ticks",
                     "de": "Anzahl der X-Teilstriche",
-                    "ru": "Количество делений по оси X",
-                    "pt": "Número de marcas no eixo X",
-                    "nl": "Aantal X-markeringen",
+                    "ru": "Количество делений X",
+                    "pt": "Número de marcas de escala X",
+                    "nl": "Aantal X-maatstreepjes",
                     "fr": "Nombre de graduations X",
                     "it": "Numero di tacche X",
-                    "es": "Número de marcas del eje X",
-                    "pl": "Liczba podziałek osi X",
-                    "uk": "Кількість поділок осі X",
+                    "es": "Número de divisiones X",
+                    "pl": "Liczba podziałek X",
+                    "uk": "Кількість поділок X",
                     "zh-cn": "X 轴刻度数"
                 },
                 "help": {
@@ -839,14 +839,14 @@
                 "label": {
                     "en": "Number of Y ticks",
                     "de": "Anzahl der Y-Teilstriche",
-                    "ru": "Количество делений по оси Y",
-                    "pt": "Número de marcas no eixo Y",
-                    "nl": "Aantal Y-markeringen",
+                    "ru": "Количество делений Y",
+                    "pt": "Número de marcas de escala Y",
+                    "nl": "Aantal Y-maatstreepjes",
                     "fr": "Nombre de graduations Y",
                     "it": "Numero di tacche Y",
-                    "es": "Número de marcas del eje Y",
-                    "pl": "Liczba podziałek osi Y",
-                    "uk": "Кількість поділок осі Y",
+                    "es": "Número de divisiones Y",
+                    "pl": "Liczba podziałek Y",
+                    "uk": "Кількість поділок Y",
                     "zh-cn": "Y 轴刻度数"
                 },
                 "help": {
@@ -871,17 +871,17 @@
             "range": {
                 "type": "select",
                 "label": {
-                    "en": "Range",
-                    "de": "Zeitraum",
-                    "ru": "Период",
-                    "pt": "Intervalo",
-                    "nl": "Bereik",
-                    "fr": "Période",
-                    "it": "Intervallo",
-                    "es": "Intervalo",
-                    "pl": "Zakres",
-                    "uk": "Діапазон",
-                    "zh-cn": "范围"
+                    "en": "Duration",
+                    "de": "Dauer",
+                    "ru": "Длительность",
+                    "pt": "Duração",
+                    "nl": "Duur",
+                    "fr": "Durée",
+                    "it": "Durata",
+                    "es": "Duración",
+                    "pl": "Czas trwania",
+                    "uk": "Тривалість",
+                    "zh-cn": "时长"
                 },
                 "options": [
                     {
@@ -1179,17 +1179,17 @@
             "relativeEnd": {
                 "type": "select",
                 "label": {
-                    "en": "End",
-                    "de": "Ende",
-                    "ru": "Конец",
-                    "pt": "Fim",
-                    "nl": "Einde",
-                    "fr": "Fin",
-                    "it": "Fine",
-                    "es": "Fin",
-                    "pl": "Koniec",
-                    "uk": "Кінець",
-                    "zh-cn": "结束"
+                    "en": "Until",
+                    "de": "Bis",
+                    "ru": "До",
+                    "pt": "Até",
+                    "nl": "Tot",
+                    "fr": "Jusqu'à",
+                    "it": "Fino a",
+                    "es": "Hasta",
+                    "pl": "Do",
+                    "uk": "До",
+                    "zh-cn": "截止"
                 },
                 "options": [
                     {
@@ -1221,7 +1221,7 @@
                             "es": "fin del minuto",
                             "pl": "koniec minuty",
                             "uk": "кінець хвилини",
-                            "zh-cn": "本分钟结束"
+                            "zh-cn": "本分钟末"
                         }
                     },
                     {
@@ -1229,15 +1229,15 @@
                         "label": {
                             "en": "end of 5 minutes",
                             "de": "Ende der 5 Minuten",
-                            "ru": "конец 5 минут",
-                            "pt": "fim de 5 minutos",
-                            "nl": "einde van 5 minuten",
+                            "ru": "конец 5-минутного интервала",
+                            "pt": "fim dos 5 minutos",
+                            "nl": "einde van de 5 minuten",
                             "fr": "fin des 5 minutes",
                             "it": "fine dei 5 minuti",
-                            "es": "fin de 5 minutos",
+                            "es": "fin de los 5 minutos",
                             "pl": "koniec 5 minut",
                             "uk": "кінець 5 хвилин",
-                            "zh-cn": "5 分钟段结束"
+                            "zh-cn": "当前 5 分钟段末"
                         }
                     },
                     {
@@ -1245,15 +1245,15 @@
                         "label": {
                             "en": "end of 10 minutes",
                             "de": "Ende der 10 Minuten",
-                            "ru": "конец 10 минут",
-                            "pt": "fim de 10 minutos",
-                            "nl": "einde van 10 minuten",
+                            "ru": "конец 10-минутного интервала",
+                            "pt": "fim dos 10 minutos",
+                            "nl": "einde van de 10 minuten",
                             "fr": "fin des 10 minutes",
                             "it": "fine dei 10 minuti",
-                            "es": "fin de 10 minutos",
+                            "es": "fin de los 10 minutos",
                             "pl": "koniec 10 minut",
                             "uk": "кінець 10 хвилин",
-                            "zh-cn": "10 分钟段结束"
+                            "zh-cn": "当前 10 分钟段末"
                         }
                     },
                     {
@@ -1261,15 +1261,15 @@
                         "label": {
                             "en": "end of 30 minutes",
                             "de": "Ende der 30 Minuten",
-                            "ru": "конец 30 минут",
-                            "pt": "fim de 30 minutos",
-                            "nl": "einde van 30 minuten",
+                            "ru": "конец 30-минутного интервала",
+                            "pt": "fim dos 30 minutos",
+                            "nl": "einde van de 30 minuten",
                             "fr": "fin des 30 minutes",
                             "it": "fine dei 30 minuti",
-                            "es": "fin de 30 minutos",
+                            "es": "fin de los 30 minutos",
                             "pl": "koniec 30 minut",
                             "uk": "кінець 30 хвилин",
-                            "zh-cn": "30 分钟段结束"
+                            "zh-cn": "当前 30 分钟段末"
                         }
                     },
                     {
@@ -1285,7 +1285,7 @@
                             "es": "fin de la hora",
                             "pl": "koniec godziny",
                             "uk": "кінець години",
-                            "zh-cn": "本小时结束"
+                            "zh-cn": "本小时末"
                         }
                     },
                     {
@@ -1293,15 +1293,15 @@
                         "label": {
                             "en": "end of 2 hours",
                             "de": "Ende der 2 Stunden",
-                            "ru": "конец 2 часов",
-                            "pt": "fim de 2 horas",
-                            "nl": "einde van 2 uur",
+                            "ru": "конец 2-часового интервала",
+                            "pt": "fim das 2 horas",
+                            "nl": "einde van de 2 uur",
                             "fr": "fin des 2 heures",
                             "it": "fine delle 2 ore",
-                            "es": "fin de 2 horas",
+                            "es": "fin de las 2 horas",
                             "pl": "koniec 2 godzin",
                             "uk": "кінець 2 годин",
-                            "zh-cn": "2 小时段结束"
+                            "zh-cn": "当前 2 小时段末"
                         }
                     },
                     {
@@ -1309,15 +1309,15 @@
                         "label": {
                             "en": "end of 3 hours",
                             "de": "Ende der 3 Stunden",
-                            "ru": "конец 3 часов",
-                            "pt": "fim de 3 horas",
-                            "nl": "einde van 3 uur",
+                            "ru": "конец 3-часового интервала",
+                            "pt": "fim das 3 horas",
+                            "nl": "einde van de 3 uur",
                             "fr": "fin des 3 heures",
                             "it": "fine delle 3 ore",
-                            "es": "fin de 3 horas",
+                            "es": "fin de las 3 horas",
                             "pl": "koniec 3 godzin",
                             "uk": "кінець 3 годин",
-                            "zh-cn": "3 小时段结束"
+                            "zh-cn": "当前 3 小时段末"
                         }
                     },
                     {
@@ -1325,15 +1325,15 @@
                         "label": {
                             "en": "end of 4 hours",
                             "de": "Ende der 4 Stunden",
-                            "ru": "конец 4 часов",
-                            "pt": "fim de 4 horas",
-                            "nl": "einde van 4 uur",
+                            "ru": "конец 4-часового интервала",
+                            "pt": "fim das 4 horas",
+                            "nl": "einde van de 4 uur",
                             "fr": "fin des 4 heures",
                             "it": "fine delle 4 ore",
-                            "es": "fin de 4 horas",
+                            "es": "fin de las 4 horas",
                             "pl": "koniec 4 godzin",
                             "uk": "кінець 4 годин",
-                            "zh-cn": "4 小时段结束"
+                            "zh-cn": "当前 4 小时段末"
                         }
                     },
                     {
@@ -1341,15 +1341,15 @@
                         "label": {
                             "en": "end of 6 hours",
                             "de": "Ende der 6 Stunden",
-                            "ru": "конец 6 часов",
-                            "pt": "fim de 6 horas",
-                            "nl": "einde van 6 uur",
+                            "ru": "конец 6-часового интервала",
+                            "pt": "fim das 6 horas",
+                            "nl": "einde van de 6 uur",
                             "fr": "fin des 6 heures",
                             "it": "fine delle 6 ore",
-                            "es": "fin de 6 horas",
+                            "es": "fin de las 6 horas",
                             "pl": "koniec 6 godzin",
                             "uk": "кінець 6 годин",
-                            "zh-cn": "6 小时段结束"
+                            "zh-cn": "当前 6 小时段末"
                         }
                     },
                     {
@@ -1357,15 +1357,15 @@
                         "label": {
                             "en": "end of 8 hours",
                             "de": "Ende der 8 Stunden",
-                            "ru": "конец 8 часов",
-                            "pt": "fim de 8 horas",
-                            "nl": "einde van 8 uur",
+                            "ru": "конец 8-часового интервала",
+                            "pt": "fim das 8 horas",
+                            "nl": "einde van de 8 uur",
                             "fr": "fin des 8 heures",
                             "it": "fine delle 8 ore",
-                            "es": "fin de 8 horas",
+                            "es": "fin de las 8 horas",
                             "pl": "koniec 8 godzin",
                             "uk": "кінець 8 годин",
-                            "zh-cn": "8 小时段结束"
+                            "zh-cn": "当前 8 小时段末"
                         }
                     },
                     {
@@ -1373,15 +1373,15 @@
                         "label": {
                             "en": "end of 12 hours",
                             "de": "Ende der 12 Stunden",
-                            "ru": "конец 12 часов",
-                            "pt": "fim de 12 horas",
-                            "nl": "einde van 12 uur",
+                            "ru": "конец 12-часового интервала",
+                            "pt": "fim das 12 horas",
+                            "nl": "einde van de 12 uur",
                             "fr": "fin des 12 heures",
                             "it": "fine delle 12 ore",
-                            "es": "fin de 12 horas",
+                            "es": "fin de las 12 horas",
                             "pl": "koniec 12 godzin",
                             "uk": "кінець 12 годин",
-                            "zh-cn": "12 小时段结束"
+                            "zh-cn": "当前 12 小时段末"
                         }
                     },
                     {
@@ -1393,11 +1393,11 @@
                             "pt": "fim do dia",
                             "nl": "einde van de dag",
                             "fr": "fin de la journée",
-                            "it": "fine della giornata",
+                            "it": "fine del giorno",
                             "es": "fin del día",
                             "pl": "koniec dnia",
                             "uk": "кінець дня",
-                            "zh-cn": "本日结束"
+                            "zh-cn": "本日末"
                         }
                     },
                     {
@@ -1406,14 +1406,14 @@
                             "en": "end of Sunday",
                             "de": "Ende des Sonntags",
                             "ru": "конец воскресенья",
-                            "pt": "fim de domingo",
+                            "pt": "fim do domingo",
                             "nl": "einde van zondag",
                             "fr": "fin du dimanche",
                             "it": "fine della domenica",
                             "es": "fin del domingo",
                             "pl": "koniec niedzieli",
                             "uk": "кінець неділі",
-                            "zh-cn": "周日结束"
+                            "zh-cn": "本周日末"
                         }
                     },
                     {
@@ -1422,14 +1422,14 @@
                             "en": "end of Saturday",
                             "de": "Ende des Samstags",
                             "ru": "конец субботы",
-                            "pt": "fim de sábado",
+                            "pt": "fim do sábado",
                             "nl": "einde van zaterdag",
                             "fr": "fin du samedi",
                             "it": "fine del sabato",
                             "es": "fin del sábado",
                             "pl": "koniec soboty",
                             "uk": "кінець суботи",
-                            "zh-cn": "周六结束"
+                            "zh-cn": "本周六末"
                         }
                     },
                     {

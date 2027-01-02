@@ -1674,6 +1674,28 @@ class ChartModel {
         // infinity or NaN makes the whole axis disappear, labels and grid lines included.
         return typeof result === 'number' && Number.isFinite(result) ? result : null;
     }
+    /**
+     * The conversion formula of a line as a function, or `undefined` if the line has no valid one.
+     *
+     * It is compiled by the first use, no matter if a value of the history or the current value needs it: a
+     * line that shows only the current value never reads the history.
+     */
+    getConvertFunction(line) {
+        const formula = line.convert?.trim();
+        if (!formula) {
+            return undefined;
+        }
+        if (!this.convertFunctions[formula]) {
+            const convert = formula.includes('return') ? formula : `return ${formula}`;
+            try {
+                this.convertFunctions[formula] = new Function('val', convert);
+            }
+            catch (e) {
+                console.error(`[ChartModel] Cannot parse convert function: ${e}`);
+            }
+        }
+        return this.convertFunctions[formula];
+    }
     processRawData(_id, line, values, option) {
         if (!option) {
             const firstTs = values.length ? values[0].ts : this.now;
@@ -1703,22 +1725,7 @@ class ChartModel {
             barCategories = this.barCategories;
             barCategories.forEach(() => _barSeries.push([]));
         }
-        let convertFunc;
-        if (line.convert?.trim()) {
-            if (!this.convertFunctions[line.convert.trim()]) {
-                let convert = line.convert.trim();
-                if (!convert.includes('return')) {
-                    convert = `return ${convert}`;
-                }
-                try {
-                    this.convertFunctions[line.convert.trim()] = new Function('val', convert);
-                }
-                catch (e) {
-                    console.error(`[ChartModel] Cannot parse convert function: ${e}`);
-                }
-            }
-            convertFunc = this.convertFunctions[line.convert.trim()];
-        }
+        const convertFunc = this.getConvertFunction(line);
         for (let i = 0; i < values.length; i++) {
             const value = ChartModel.processOneValue(values[i].val, convertFunc, yOffset);
             // The place on the X-axis: for a shifted line that is not the time the value was written
@@ -1728,7 +1735,10 @@ class ChartModel {
                 for (let c = 0; c < barCategories.length; c++) {
                     const intervalEnd = c + 1 < barCategories.length ? barCategories[c + 1] : this.barCategoriesEnd;
                     if (ts >= barCategories[c] && ts < intervalEnd) {
-                        _barSeries[c].push(value);
+                        // The bar of today stays, whatever time its value has
+                        if (!line.noFuture || barCategories[c] <= ChartModel.shiftToMainRange(line, this.now)) {
+                            _barSeries[c].push(value);
+                        }
                         break;
                     }
                 }
@@ -1801,75 +1811,130 @@ class ChartModel {
         const barData = ChartModel.postProcessing(_barSeries, line.aggregate, line.postProcessing, this.hasBarDiff());
         return { barData };
     }
+    /**
+     * The values of a forecast (state with the role `json.forecast`), or `null` if it is something else.
+     *
+     * Every value applies to an interval. A line has only one place for it, and that is the middle: there the mean
+     * of an interval is nearest to the truth. Steps need the start and the end, and a bar belongs to the start.
+     * A gap between two intervals stays a gap.
+     */
+    static getForecastValues(json, chartType, now) {
+        const { version, points, unit } = (json || {});
+        if (typeof version !== 'number' || !Array.isArray(points)) {
+            return null;
+        }
+        if (version > 1) {
+            console.warn(`[ChartModel] The format version ${version} of the forecast is not supported`);
+            return { values: [], actual: null, unit: '' };
+        }
+        const isBar = chartType === 'bar' || chartType === 'polar';
+        const isSteps = chartType === 'steps' || chartType === 'stepsStart';
+        const values = [];
+        const add = (ts, val) => void values.push({ ts, val, ack: true });
+        points.forEach(({ start, end, value }, i) => {
+            const gapAfter = i + 1 < points.length && points[i + 1].start > end;
+            if (isBar) {
+                add(start, value);
+                return;
+            }
+            if (isSteps) {
+                // both ends, so it does not matter in which direction the steps are drawn
+                add(start, value);
+                add(end - 1, value);
+            }
+            else {
+                add(Math.round((start + end) / 2), value);
+            }
+            if (gapAfter) {
+                add(end, null);
+            }
+        });
+        return {
+            values,
+            actual: points.find(point => point.start <= now && point.end > now)?.value ?? null,
+            unit: typeof unit === 'string' ? unit : '',
+        };
+    }
+    /**
+     * Read the values of a `json` source, sorted by time.
+     *
+     * @param val value of the state
+     * @param chartType type of the line, a forecast is placed differently for lines, steps and bars
+     * @param now current time, to find the current value of a forecast
+     * @returns `actual` is the current value: of a forecast the one of the current interval, otherwise the last entry
+     */
+    static parseJsonSource(val, chartType, now) {
+        const json = JSON.parse(val);
+        const forecast = ChartModel.getForecastValues(json, chartType, now);
+        if (forecast) {
+            return forecast;
+        }
+        let values = json.history || json;
+        if (!Array.isArray(values)) {
+            values = [];
+            console.warn('JSON is not an array');
+        }
+        values = values.filter(v => v);
+        // convert alternative names to {ts, val}. Possible names for ts: t, time. Possible names for val: y, value
+        if (values[0]) {
+            const keys = Object.keys(values[0]);
+            if (!keys.includes('val') || !keys.includes('ts')) {
+                // If a format is [{t: 123, y: 1}, {t: 124, y: 2}] (e.g. from pvsolar
+                if (keys.includes('y') && keys.includes('t')) {
+                    values = values.map(v => ({ ts: v.t, val: v.y }));
+                }
+                else {
+                    if (keys.includes('y')) {
+                        values.forEach(v => (v.val = v.y));
+                    }
+                    else if (keys.includes('value')) {
+                        values.forEach(v => (v.val = v.value));
+                    }
+                    else if (keys.includes('data')) {
+                        values.forEach(v => (v.val = v.data));
+                    }
+                    else if (keys.includes('v')) {
+                        values.forEach(v => (v.val = v.v));
+                    }
+                    if (keys.includes('t')) {
+                        values.forEach(v => (v.ts = v.t));
+                    }
+                    else if (keys.includes('time')) {
+                        values.forEach(v => (v.ts = v.time));
+                    }
+                    else if (keys.includes('date')) {
+                        values.forEach(v => (v.ts = v.date));
+                    }
+                }
+            }
+            // convert ts to number
+            if (values[0].ts) {
+                // `window` does not exist on the server: the data is read before `main.ts` creates the
+                // jsdom stub, so `window.isFinite` threw and the whole source was dropped
+                if (typeof values[0].ts === 'string' && Number.isFinite(Number(values[0].ts))) {
+                    values.forEach(v => (v.ts = getInt(v.ts)));
+                }
+                else if (typeof values[0].ts === 'string' && new Date(values[0].ts).toString() !== 'Invalid Date') {
+                    values.forEach(v => (v.ts = new Date(v.ts).getTime()));
+                }
+                // no else
+                if (typeof values[0].ts === 'number' && values[0].ts < 946681200000) {
+                    // new Date(2000,0,1).getTime() === 946681200000
+                    values.forEach(v => (v.ts *= 1000));
+                }
+            }
+        }
+        values.sort((a, b) => a.ts - b.ts);
+        return { values, actual: values[values.length - 1]?.val ?? null };
+    }
     async readOneChart(id, instance, index) {
         const lineConfig = this.config.l[index];
         if (instance === 'json') {
             const state = await this.socket.getState(id);
             try {
-                const valuesAny = JSON.parse(state?.val);
-                let values;
-                if (valuesAny.history) {
-                    values = valuesAny.history;
-                }
-                else {
-                    values = valuesAny;
-                }
-                if (!Array.isArray(values)) {
-                    values = [];
-                    console.warn('JSON is not an array');
-                }
-                values = values.filter(v => v);
-                // convert alternative names to {ts, val}. Possible names for ts: t, time. Possible names for val: y, value
-                if (values[0]) {
-                    const keys = Object.keys(values[0]);
-                    if (!keys.includes('val') || !keys.includes('ts')) {
-                        // If a format is [{t: 123, y: 1}, {t: 124, y: 2}] (e.g. from pvsolar
-                        if (keys.includes('y') && keys.includes('t')) {
-                            values = values.map(v => ({ ts: v.t, val: v.y }));
-                        }
-                        else {
-                            if (keys.includes('y')) {
-                                values.forEach(v => (v.val = v.y));
-                            }
-                            else if (keys.includes('value')) {
-                                values.forEach(v => (v.val = v.value));
-                            }
-                            else if (keys.includes('data')) {
-                                values.forEach(v => (v.val = v.data));
-                            }
-                            else if (keys.includes('v')) {
-                                values.forEach(v => (v.val = v.v));
-                            }
-                            if (keys.includes('t')) {
-                                values.forEach(v => (v.ts = v.t));
-                            }
-                            else if (keys.includes('time')) {
-                                values.forEach(v => (v.ts = v.time));
-                            }
-                            else if (keys.includes('date')) {
-                                values.forEach(v => (v.ts = v.date));
-                            }
-                        }
-                    }
-                    // convert ts to number
-                    if (values[0].ts) {
-                        // `window` does not exist on the server: the data is read before `main.ts` creates the
-                        // jsdom stub, so `window.isFinite` threw and the whole source was dropped
-                        if (typeof values[0].ts === 'string' && Number.isFinite(Number(values[0].ts))) {
-                            values.forEach(v => (v.ts = getInt(v.ts)));
-                        }
-                        else if (typeof values[0].ts === 'string' &&
-                            new Date(values[0].ts).toString() !== 'Invalid Date') {
-                            values.forEach(v => (v.ts = new Date(v.ts).getTime()));
-                        }
-                        // no else
-                        if (typeof values[0].ts === 'number' && values[0].ts < 946681200000) {
-                            // new Date(2000,0,1).getTime() === 946681200000
-                            values.forEach(v => (v.ts *= 1000));
-                        }
-                    }
-                }
-                values.sort((a, b) => a.ts - b.ts);
+                const { values, actual, unit } = ChartModel.parseJsonSource(state?.val, lineConfig.chartType, this.now);
+                // A forecast brings its unit itself, as the state is only the JSON
+                lineConfig.unit ||= unit || '';
                 // Remember the range the categories are built from, so a later update of the state can
                 // see that the chart has to be read again
                 this.barJsonRange[index] =
@@ -1883,10 +1948,10 @@ class ChartModel {
                 else {
                     this.seriesData[index] = result.seriesData;
                 }
-                // The last entry of the JSON is the current value: the legend shows it, and a chart that
-                // draws one value per line is built out of nothing else
+                // The legend shows the current value, and a chart that draws one value per line is built out
+                // of nothing else
                 if ((this.config.legActual || this.isCurrentValueOnly(lineConfig)) && values.length) {
-                    this.actualValues[index] = ChartModel.processOneValue(values[values.length - 1].val, this.convertFunctions[lineConfig.convert?.trim()], lineConfig.yOffset || 0);
+                    this.actualValues[index] = ChartModel.processOneValue(actual, this.getConvertFunction(lineConfig), lineConfig.yOffset || 0);
                 }
             }
             catch (e) {
@@ -1938,7 +2003,7 @@ class ChartModel {
                 // read current value
                 try {
                     const state = await this.socket.getState(id);
-                    this.actualValues[index] = ChartModel.processOneValue(state.val, this.convertFunctions[lineConfig.convert?.trim()], lineConfig.yOffset || 0);
+                    this.actualValues[index] = ChartModel.processOneValue(state.val, this.getConvertFunction(lineConfig), lineConfig.yOffset || 0);
                 }
                 catch (e) {
                     console.warn(`Cannot read last value of "${id}": ${e}`);
@@ -1956,70 +2021,7 @@ class ChartModel {
         if (instance === 'json') {
             const state = await this.socket.getState(id);
             try {
-                const valuesJson = JSON.parse(state?.val);
-                let values;
-                if (valuesJson.history) {
-                    values = valuesJson.history;
-                }
-                else {
-                    values = valuesJson;
-                }
-                // convert alternative names to {ts, val}. Possible names for ts: t, time. Possible names for val: y, value
-                if (values[0]) {
-                    const keys = Object.keys(values[0]);
-                    if (!keys.includes('val') || !keys.includes('ts')) {
-                        // If format is [{t: 123, y: 1}, {t: 124, y: 2}] (e.g. from pvsolar
-                        if (keys.includes('y') && keys.includes('t')) {
-                            values = values.map(v => ({ ts: v.t, val: v.y }));
-                        }
-                        else {
-                            if (keys.includes('y')) {
-                                values.forEach(v => (v.val = v.y));
-                            }
-                            else if (keys.includes('value')) {
-                                values.forEach(v => (v.val = v.value));
-                            }
-                            else if (keys.includes('data')) {
-                                values.forEach(v => (v.val = v.data));
-                            }
-                            else if (keys.includes('v')) {
-                                values.forEach(v => (v.val = v.v));
-                            }
-                            if (keys.includes('t')) {
-                                values.forEach(v => (v.ts = v.t));
-                            }
-                            else if (keys.includes('time')) {
-                                values.forEach(v => (v.ts = v.time));
-                            }
-                            else if (keys.includes('date')) {
-                                values.forEach(v => (v.ts = v.date));
-                            }
-                        }
-                    }
-                    // convert ts to number
-                    if (values[0].ts) {
-                        // `window` does not exist on the server: the data is read before `main.ts` creates the
-                        // jsdom stub, so `window.isFinite` threw and the whole source was dropped
-                        if (typeof values[0].ts === 'string' && Number.isFinite(Number(values[0].ts))) {
-                            values.forEach(v => (v.ts = getInt(v.ts)));
-                        }
-                        else if (typeof values[0].ts === 'string' &&
-                            new Date(values[0].ts).toString() !== 'Invalid Date') {
-                            values.forEach(v => (v.ts = new Date(v.ts).getTime()));
-                        }
-                        // no else
-                        if (typeof values[0].ts === 'number' && values[0].ts < 946681200000) {
-                            // new Date(2000,0,1).getTime() === 946681200000
-                            values.forEach(v => (v.ts *= 1000));
-                        }
-                    }
-                }
-                if (!Array.isArray(values)) {
-                    values = [];
-                    console.warn('JSON is not an array');
-                }
-                values.sort((a, b) => a.ts - b.ts);
-                return values;
+                return ChartModel.parseJsonSource(state?.val, this.config.l[0]?.chartType, this.now).values;
             }
             catch (e) {
                 console.error(`[ChartModel] Cannot parse values in JSON: ${e}`);
@@ -2343,19 +2345,7 @@ class ChartModel {
                 // by update from json => update always all values
                 if (this.config.l[index].instance === 'json') {
                     try {
-                        const dataJson = JSON.parse(state?.val);
-                        let data;
-                        if (dataJson.history) {
-                            data = dataJson.history;
-                        }
-                        else {
-                            data = dataJson;
-                        }
-                        if (!Array.isArray(data)) {
-                            data = [];
-                            console.warn('JSON is not an array');
-                        }
-                        data.sort((a, b) => a.ts - b.ts);
+                        const { values: data, actual } = ChartModel.parseJsonSource(state.val, this.config.l[index].chartType, Date.now());
                         // The time range of a `json` source is the data itself, so a new value can move
                         // it. The categories of the bars would only grow then, and a rolling window
                         // would leave more and more empty bars at the front, so the whole chart is read
@@ -2372,9 +2362,8 @@ class ChartModel {
                         else {
                             this.seriesData[index] = result.seriesData;
                         }
-                        // take last value as actual value
                         if (this.actualValues) {
-                            this.actualValues[index] = ChartModel.processOneValue(data[data.length - 1].val, this.convertFunctions[this.config.l[index].convert?.trim()], this.config.l[index].yOffset || 0);
+                            this.actualValues[index] = ChartModel.processOneValue(actual, this.getConvertFunction(this.config.l[index]), this.config.l[index].yOffset || 0);
                         }
                         this.updateData();
                     }
@@ -2383,7 +2372,14 @@ class ChartModel {
                     }
                     return;
                 }
-                const value = ChartModel.processOneValue(state.val, this.convertFunctions[this.config.l[index].convert?.trim()], this.config.l[index].yOffset || 0);
+                let value = null;
+                try {
+                    value = ChartModel.processOneValue(state.val, this.getConvertFunction(this.config.l[index]), this.config.l[index].yOffset || 0);
+                }
+                catch (e) {
+                    // The formula of the user can throw. As by the first read, there is no value then
+                    console.warn(`Cannot convert value of "${id}": ${e}`);
+                }
                 if (this.actualValues && this.actualValues[index] !== value) {
                     this.actualValues[index] = value;
                     changed = true;
