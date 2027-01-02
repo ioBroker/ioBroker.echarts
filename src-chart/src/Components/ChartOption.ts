@@ -362,6 +362,8 @@ type ChartInfo = {
 
 /** Prefix of the id and the name of the series that only carries the sum of a stack */
 const SUM_SERIES_ID = 'barSum';
+/** Height of the invisible segment that carries the sum: only its sign matters, it must not be seen */
+const SUM_SEGMENT = 1e-9;
 
 class ChartOption {
     private readonly moment: MomentType;
@@ -760,6 +762,11 @@ class ChartOption {
      * the end of the stack therefore carries it: its `top` is the top of everything below it. The
      * series is appended behind all lines, so it is stacked last and every index that points into
      * `config.l` keeps pointing at the same series.
+     *
+     * echarts piles positive and negative values separately, and a zero lands on the pile of the last
+     * bar. If that bar is negative, the sum would be written into the bars. So with negative values the
+     * segment gets a sign: it belongs on top of the positive pile, or, if there is none, below the
+     * negative one.
      */
     getSumSeries(data: BarAndLineSeries[], stacked: boolean): RegisteredSeriesOption['bar'][] {
         if (!this.config.barSum || !stacked || this.isBarPerLine()) {
@@ -790,16 +797,22 @@ class ChartOption {
                     const length = lines.reduce((max, i) => Math.max(max, (data[i] as BarSeries)?.length || 0), 0);
 
                     const sums: (number | null)[] = [];
+                    const signs: (-1 | 0 | 1)[] = [];
                     for (let category = 0; category < length; category++) {
                         let sum: number | null = null;
+                        let positive = false;
+                        let negative = false;
                         for (const i of lines) {
                             const value = (data[i] as BarSeries)?.[category];
                             // A gap in one of the lines must not turn the whole sum into a zero
                             if (typeof value === 'number' && Number.isFinite(value)) {
                                 sum = (sum || 0) + value;
+                                positive ||= value > 0;
+                                negative ||= value < 0;
                             }
                         }
                         sums.push(sum);
+                        signs.push(!negative ? 0 : positive ? 1 : -1);
                     }
 
                     return {
@@ -813,7 +826,14 @@ class ChartOption {
                         silent: true,
                         animation: false,
                         // Nothing to see, the segment is only the anchor of the label
-                        data: sums.map(sum => (sum === null ? null : 0)),
+                        data: sums.map((sum, category) => {
+                            if (sum === null) {
+                                return null;
+                            }
+                            return signs[category] === -1
+                                ? { value: -SUM_SEGMENT, label: { position: 'bottom', offset: [0, 0] } }
+                                : signs[category] * SUM_SEGMENT;
+                        }),
                         itemStyle: { color: 'transparent', borderWidth: 0 },
                         label: {
                             show: true,

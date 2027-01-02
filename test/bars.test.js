@@ -57,6 +57,31 @@ describe('bars', () => {
         );
     });
 
+    it('the sum stands above the positive bars, or below the stack if all bars are negative (#1272)', async () => {
+        const echarts = require('echarts');
+        const sumAt = async (...formulas) => {
+            const { option } = await draw(
+                formulas.map((convert, i) => ({ convert, commonYAxis: i ? '0' : '' })),
+                { barSum: true, barLabels: 'inside' },
+            );
+            const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width: 800, height: 400 });
+            chart.setOption(option);
+            const model = chart.getModel().getSeriesByIndex(formulas.length).getData();
+            const index = option.series[formulas.length].data.findIndex(value => value !== null);
+            const result = {
+                end: Math.round(model.get(model.getCalculationInfo('stackResultDimension'), index)),
+                position: model.getItemModel(index).get(['label', 'position']),
+            };
+            chart.dispose();
+            return result;
+        };
+        // the first bar has the value 8
+        assert.deepEqual(await sumAt('val', 'val'), { end: 16, position: 'top' });
+        assert.deepEqual(await sumAt('val', '-val'), { end: 8, position: 'top' });
+        assert.deepEqual(await sumAt('-val', 'val'), { end: 8, position: 'top' });
+        assert.deepEqual(await sumAt('-val', '-val'), { end: -16, position: 'bottom' });
+    });
+
     it('"no values in future" keeps the bar of now and drops the later ones (#1063)', async () => {
         const all = await draw([{}]);
         const bars = ({ series, categories }) =>

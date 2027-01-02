@@ -26,7 +26,7 @@ import 'moment/locale/ru';
 import 'moment/locale/zh-cn';
 import 'moment/locale/de';
 
-import { type EChartsType, init as echartsInit } from 'echarts';
+import { type EChartsType, init as echartsInit, setPlatformAPI } from 'echarts';
 import type { Canvas, JpegConfig, PdfConfig, PngConfig } from 'canvas';
 import { type JSDOM } from 'jsdom';
 
@@ -52,6 +52,13 @@ import {
 // undefined = not yet attempted, null = attempted but failed, value = loaded successfully
 let createCanvas: ((width: number, height: number, type?: 'pdf' | 'svg') => Canvas) | null | undefined;
 let CanvasClass: typeof Canvas | null | undefined;
+
+// echarts measures the texts with a canvas of the `document`. Since version 31 jsdom supports only the module
+// `@napi-rs/canvas` and complains about every measurement without it, so echarts gets the module `canvas` directly.
+// Without the module echarts estimates the width.
+setPlatformAPI({
+    createCanvas: () => (createCanvas ? createCanvas(1, 1) : null) as unknown as HTMLCanvasElement,
+});
 let JsDomClass: typeof JSDOM | null | undefined;
 
 /** Only what is needed to measure a text, so the missing types of the optional `canvas` do not matter */
@@ -290,8 +297,7 @@ class EchartsAdapter extends Adapter {
                     );
                     const { window } = new JsDomClass();
 
-                    // @ts-expect-error must be so
-                    global.window = window;
+                    global.window = window as unknown as Window & typeof globalThis;
                     try {
                         global.navigator = window.navigator;
                     } catch {

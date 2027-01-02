@@ -237,6 +237,7 @@ You can debug view charts locally with:
 * (@GermanBluefox) Fixed: the conversion formula of a line was not applied in the chart modes that show the current value (#1369)
 * (@GermanBluefox) Fixed: the positions "left colored" and "right colored" of the Y-axis had no effect for bars (#1367)
 * (@GermanBluefox) Fixed: a marking without an own color broke the chart if its line was drawn as bars
+* (@GermanBluefox) Fixed: the sum over the stack was written into the bars if the last bar was negative (#1272)
 * (@GermanBluefox) "No values in future" can be used for bars too (#1063)
 * (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
 * (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
