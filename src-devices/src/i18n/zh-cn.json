@@ -1,1 +1,18 @@
-{}
+{
+    "EchartsViewer": "Echarts 图表",
+    "echarts_presetId": "Echarts 预设",
+    "echarts_presetId_help": "选择要显示的已保存图表（echarts.<实例>.<名称>）。",
+    "echarts_readOnly": "只读",
+    "echarts_readOnly_help": "隐藏嵌入图表中的缩放和编辑控件。",
+    "echarts_noLoader": "隐藏加载指示器",
+    "echarts_transparentBackground": "透明背景",
+    "echarts_noPreset": "未选择预设",
+    "echarts_chartTheme": "图表主题",
+    "echarts_chartTheme_help": "覆盖图表主题。“自动”使用页面的主题。",
+    "echarts_chartTheme_auto": "自动（跟随页面）",
+    "echarts_chartTheme_light": "浅色",
+    "echarts_chartTheme_dark": "深色",
+    "echarts_chartTheme_blue": "蓝色",
+    "echarts_directRender": "不使用 iframe（实验性）",
+    "echarts_directRender_help": "将图表直接绘制在小部件中，而不是 iframe 中：使用页面已有的连接，而不是为每个磁贴单独打开一个连接，并采用页面的主题。首次使用时会加载约 1.5 MB 的图表代码。"
+}

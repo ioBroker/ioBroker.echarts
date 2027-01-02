@@ -1,1 +1,18 @@
-{}
+{
+    "EchartsViewer": "Echarts-grafiek",
+    "echarts_presetId": "Echarts-preset",
+    "echarts_presetId_help": "Kies een opgeslagen grafiek (echarts.<instantie>.<naam>) om te tonen.",
+    "echarts_readOnly": "Alleen lezen",
+    "echarts_readOnly_help": "Verberg de knoppen voor zoomen en bewerken in de ingesloten grafiek.",
+    "echarts_noLoader": "Laadindicator verbergen",
+    "echarts_transparentBackground": "Transparante achtergrond",
+    "echarts_noPreset": "Geen preset geselecteerd",
+    "echarts_chartTheme": "Thema van de grafiek",
+    "echarts_chartTheme_help": "Overschrijf het thema van de grafiek. \"Auto\" neemt het thema van de pagina over.",
+    "echarts_chartTheme_auto": "Auto (zoals de pagina)",
+    "echarts_chartTheme_light": "Licht",
+    "echarts_chartTheme_dark": "Donker",
+    "echarts_chartTheme_blue": "Blauw",
+    "echarts_directRender": "Zonder iframe (experimenteel)",
+    "echarts_directRender_help": "Tekent de grafiek in de widget in plaats van in een iframe: de bestaande verbinding van de pagina wordt gebruikt in plaats van één per tegel, en het thema van de pagina wordt overgenomen. Laadt bij het eerste gebruik ongeveer 1,5 MB aan grafiekcode."
+}

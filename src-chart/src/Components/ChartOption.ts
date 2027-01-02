@@ -1104,14 +1104,7 @@ class ChartOption {
         return [xAxis];
     }
 
-    getYAxis(
-        series: (
-            | RegisteredSeriesOption['radar']
-            | RegisteredSeriesOption['line']
-            | RegisteredSeriesOption['scatter']
-            | RegisteredSeriesOption['bar']
-        )[],
-    ): YAXisOption[] {
+    getYAxis(): YAXisOption[] {
         return this.config.l.map((oneLine, chartIndex) => {
             if (!oneLine || ((oneLine.commonYAxis as unknown as string) !== '' && oneLine.commonYAxis !== undefined)) {
                 return {};
@@ -1187,7 +1180,8 @@ class ChartOption {
             let color: string | undefined =
                 oneLine.yaxe === 'off' ? 'rgba(0,0,0,0)' : this.config.grid_color || undefined;
             if (oneLine.yaxe === 'leftColor' || oneLine.yaxe === 'rightColor') {
-                color = series[chartIndex]?.itemStyle?.color as string;
+                // not from the series: bars have no `itemStyle`, and with two colors no color at all
+                color = this.chart.seriesColors[chartIndex];
             }
 
             // yAxisOffset shifts the Y-axis label strip left or right so multiple
@@ -1274,6 +1268,8 @@ class ChartOption {
                 console.error('Mark line has no chart line');
                 return;
             }
+            // not from the series: bars have no `itemStyle`
+            const markColor = this.chart.seriesColors[Number(oneMark.lineId)];
 
             if (isLowerNumber && isUpperNumber) {
                 // area
@@ -1286,7 +1282,7 @@ class ChartOption {
                         // No `name` here on purpose: echarts would draw it a second time in the middle
                         // of the area, in its own default color. The text belongs to the border line.
                         itemStyle: {
-                            color: oneMark.color || (series.itemStyle.color as string),
+                            color: oneMark.color || markColor,
                             borderWidth: 0,
                             opacity: parseFloat(oneMark.fill as unknown as string) || 0,
                         },
@@ -1321,7 +1317,7 @@ class ChartOption {
                         yAxis: limitFloat,
                         name: oneMark.text,
                         lineStyle: {
-                            color: oneMark.color || (series.itemStyle.color as string),
+                            color: oneMark.color || markColor,
                             width: parseFloat(oneMark.ol as unknown as string) || 1,
                             shadowBlur: parseFloat(oneMark.os as unknown as string)
                                 ? parseFloat(oneMark.os as unknown as string) + 1
@@ -2620,7 +2616,7 @@ class ChartOption {
         this.config.x_labels_size = parseInt(this.config.x_labels_size as unknown as string, 10) || 12;
         this.config.legFontSize = parseInt(this.config.legFontSize as unknown as string, 10) || 12;
 
-        const yAxis = this.getYAxis(series);
+        const yAxis = this.getYAxis();
         const xAxis = this.getXAxis(categories);
 
         const tooltip: TooltipComponentOption =

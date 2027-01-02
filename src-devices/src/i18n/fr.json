@@ -1,1 +1,18 @@
-{}
+{
+    "EchartsViewer": "Graphique Echarts",
+    "echarts_presetId": "Préréglage Echarts",
+    "echarts_presetId_help": "Choisissez un graphique enregistré (echarts.<instance>.<nom>) à afficher.",
+    "echarts_readOnly": "Lecture seule",
+    "echarts_readOnly_help": "Masquer les commandes de zoom et d'édition dans le graphique intégré.",
+    "echarts_noLoader": "Masquer l'indicateur de chargement",
+    "echarts_transparentBackground": "Arrière-plan transparent",
+    "echarts_noPreset": "Aucun préréglage sélectionné",
+    "echarts_chartTheme": "Thème du graphique",
+    "echarts_chartTheme_help": "Remplacer le thème du graphique. « Auto » reprend le thème de la page.",
+    "echarts_chartTheme_auto": "Auto (comme la page)",
+    "echarts_chartTheme_light": "Clair",
+    "echarts_chartTheme_dark": "Sombre",
+    "echarts_chartTheme_blue": "Bleu",
+    "echarts_directRender": "Sans iframe (expérimental)",
+    "echarts_directRender_help": "Dessine le graphique dans le widget et non dans un iframe : il utilise la connexion déjà ouverte par la page au lieu d'en ouvrir une par tuile, et reprend le thème de la page. Charge environ 1,5 Mo de code lors de la première utilisation."
+}

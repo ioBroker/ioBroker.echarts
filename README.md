@@ -234,6 +234,12 @@ You can debug view charts locally with:
 * (@GermanBluefox) The source `JSON` can show forecasts in the common format of ioBroker (role `json.forecast`)
 * (@GermanBluefox) Fixed: a JSON source with other names than `ts` and `val` disappeared from the chart when its state was updated
 * (@GermanBluefox) Fixed: the conversion formula of a line was not applied in the chart modes that show the current value (#1369)
+* (@GermanBluefox) Fixed: the positions "left colored" and "right colored" of the Y-axis had no effect for bars (#1367)
+* (@GermanBluefox) Fixed: a marking without an own color broke the chart if its line was drawn as bars
+* (@GermanBluefox) "No values in future" can be used for bars too (#1063)
+* (@GermanBluefox) The texts of the widget for ioBroker.devices are translated into all languages
+* (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
+* (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
 
 ### 6.6.6 (2026-12-19)
 * (@krobipd) A new actual value in the legend redraws only the legend instead of building the whole chart again, so charts with actual values in the legend need much less CPU
@@ -253,9 +259,11 @@ You can debug view charts locally with:
 ### 6.6.2 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 6.6.1, which was not published
 
+[Older changelogs can be found there](CHANGELOG_OLD.md)
+
 ## License
 
-ioBroker.echarts is available under the Apache License V2.
+ioBroker.echarts is available under the Apache License V2, see [LICENSE](LICENSE).
 
 Copyright (c) 2019-2027 @GermanBluefox <dogafox@gmail.com>
 

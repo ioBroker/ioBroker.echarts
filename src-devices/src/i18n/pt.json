@@ -1,1 +1,18 @@
-{}
+{
+    "EchartsViewer": "Gráfico Echarts",
+    "echarts_presetId": "Predefinição Echarts",
+    "echarts_presetId_help": "Escolha um gráfico guardado (echarts.<instância>.<nome>) para mostrar.",
+    "echarts_readOnly": "Somente leitura",
+    "echarts_readOnly_help": "Ocultar os controlos de zoom e edição no gráfico incorporado.",
+    "echarts_noLoader": "Ocultar indicador de carregamento",
+    "echarts_transparentBackground": "Fundo transparente",
+    "echarts_noPreset": "Nenhuma predefinição selecionada",
+    "echarts_chartTheme": "Tema do gráfico",
+    "echarts_chartTheme_help": "Substituir o tema do gráfico. \"Auto\" usa o tema da página.",
+    "echarts_chartTheme_auto": "Auto (como a página)",
+    "echarts_chartTheme_light": "Claro",
+    "echarts_chartTheme_dark": "Escuro",
+    "echarts_chartTheme_blue": "Azul",
+    "echarts_directRender": "Sem iframe (experimental)",
+    "echarts_directRender_help": "Desenha o gráfico no widget em vez de num iframe: usa a ligação que a página já tem em vez de abrir uma por bloco e adota o tema da página. Carrega cerca de 1,5 MB de código do gráfico na primeira utilização."
+}

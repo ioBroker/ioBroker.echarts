@@ -1245,7 +1245,7 @@ export default class Line extends React.Component<LineProps, LineState> {
                             )}
                         />
                     ) : null}
-                    {this.props.line.chartType !== 'bar' && this.props.line.chartType !== 'polar' ? (
+                    {this.props.line.chartType !== 'polar' ? (
                         <IOCheckbox
                             value={this.props.line.noFuture}
                             updateValue={(value: boolean): void => {

@@ -2047,7 +2047,10 @@ class ChartModel {
                 for (let c = 0; c < barCategories.length; c++) {
                     const intervalEnd = c + 1 < barCategories.length ? barCategories[c + 1] : this.barCategoriesEnd;
                     if (ts >= barCategories[c] && ts < intervalEnd) {
-                        _barSeries[c].push(value);
+                        // The bar of today stays, whatever time its value has
+                        if (!line.noFuture || barCategories[c] <= ChartModel.shiftToMainRange(line, this.now)) {
+                            _barSeries[c].push(value);
+                        }
                         break;
                     }
                 }
